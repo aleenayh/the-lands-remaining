@@ -16,9 +16,7 @@ export function NotesPane({
 	setIsOpen: (open: boolean) => void;
 }) {
 	const { gameHash } = useGame();
-	const localNotes =
-		localStorage.getItem(`TLR_notes_${gameHash}`) ||
-		localStorage.getItem(`TLR_notes`);
+	const localNotes = localStorage.getItem(`TLR_notes_${gameHash}`);
 	const [notes, setNotes] = useState(localNotes || "");
 	const [buttonText, setButtonText] = useState("Save");
 
