@@ -346,7 +346,9 @@ function SelectOrEdit({
 		e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
 	) => {
 		const value = e.target.value;
-		setAllOptions((prevOptions) => [...prevOptions, value]);
+		if (!allOptions.includes(value.trim())) {
+			setAllOptions((prevOptions) => [...prevOptions, value]);
+		}
 		onChange(e);
 		setIsEditing(false);
 	};
