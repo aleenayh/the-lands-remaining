@@ -150,7 +150,7 @@ export function CharacterCreateForm({
 						{...register("pronouns")}
 						type="text"
 						placeholder="specify your Ember's pronouns"
-						className="border px-4 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+						className="border px-4 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 					/>
 				</div>
 			</Section>
@@ -212,7 +212,7 @@ export function CharacterCreateForm({
 									type="number"
 									defaultValue={value}
 									{...register(stat, { valueAsNumber: true })}
-									className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+									className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 								/>
 							</div>
 						))}
@@ -306,7 +306,7 @@ function LookSelector({
 									: "bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent/50"
 							}`}
 						>
-							<span className="w-5 h-5 flex-shrink-0 flex items-center justify-center">
+							<span className="w-5 h-5 shrink-0 flex items-center justify-center">
 								{isSelected && "✓"}
 							</span>
 							<span className="whitespace-normal">{option}</span>
@@ -337,7 +337,7 @@ function SelectOrEdit({
 			<input
 				{...register(name)}
 				type="text"
-				className="border px-2 py-1 flex-grow"
+				className="border px-2 py-1 grow"
 			/>
 		);
 	}
@@ -354,7 +354,7 @@ function SelectOrEdit({
 	};
 
 	return (
-		<div className="inline-flex items-center gap-1 flex-grow">
+		<div className="inline-flex items-center gap-1 grow">
 			{isEditing ? (
 				<input
 					{...rest}
@@ -371,13 +371,13 @@ function SelectOrEdit({
 							e.preventDefault();
 						}
 					}}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 			) : (
 				<select
 					{...register(name)}
 					id={id}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				>
 					{allOptions.map((option) => (
 						<option key={option} value={option}>

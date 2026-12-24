@@ -14,7 +14,7 @@ export function DecorativeBorder({
 			className={`h-full w-full relative z-0 border-theme-border-accent border-2 p-4 ${className}`}
 		>
 			{children}
-			<div className="absolute inset-0 h-full w-full pointer-events-none -z-[1]">
+			<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">
 				<BorderIcon className="text-theme-border-accent absolute top-0 left-0 w-12 h-12 transform rotate-90" />
 				<BorderIcon className="text-theme-border-accent absolute bottom-0 right-0 w-12 h-12 transform -rotate-90" />
 				<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
@@ -59,7 +59,7 @@ export function BorderedTray({
 			className={`absolute top-0 left-0 w-full md:w-1/2 h-screen flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-auto border-l-0 p-4 pb-12 ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
 		>
 			{children}
-			<div className="absolute inset-0 h-full w-full pointer-events-none z-[5]">
+			<div className="absolute inset-0 h-full w-full pointer-events-none z-5">
 				<BorderIcon className="text-theme-border-accent absolute bottom-0 right-0 w-12 h-12 transform -rotate-90" />
 				<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
 			</div>

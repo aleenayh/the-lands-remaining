@@ -138,7 +138,7 @@ function ChooseVirtue({ character }: { character: Character }) {
 						onBlur(e.currentTarget.value);
 					}
 				}}
-				className="w-full border text-sm px-2 py-1 rounded-lg bg-theme-bg-secondary  hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow whitespace-normal text-theme-text-secondary border-theme-border placeholder:text-theme-text-secondary placeholder:text-center placeholder:opacity-70"
+				className="w-full border text-sm px-2 py-1 rounded-lg bg-theme-bg-secondary  hover:bg-theme-bg-accent hover:text-theme-text-accent grow whitespace-normal text-theme-text-secondary border-theme-border placeholder:text-theme-text-secondary placeholder:text-center placeholder:opacity-70"
 			/>
 			<button
 				type="button"

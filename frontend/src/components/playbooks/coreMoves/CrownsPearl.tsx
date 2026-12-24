@@ -181,7 +181,7 @@ function ChooseWhatStole({ character }: { character: Character }) {
 				id={id}
 				type="text"
 				onChange={onChange}
-				className="w-full border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+				className="w-full border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 			<button
 				type="submit"

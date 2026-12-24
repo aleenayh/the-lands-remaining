@@ -103,7 +103,7 @@ export function AdjustmentModal() {
 											{...register(`abilities.${stat}`, {
 												valueAsNumber: true,
 											})}
-											className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+											className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 										/>
 									</div>
 								))}

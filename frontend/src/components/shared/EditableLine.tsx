@@ -27,11 +27,11 @@ export function EditableLine({
 			{showEdit ? (
 				<Input text={text} onSave={(value) => handleSave(value)} />
 			) : (
-				<div className="flex-grow w-[60%] flex gap-2 items-center ">
+				<div className="grow w-[60%] flex gap-2 items-center ">
 					{showBlank ? (
 						<BlankLine />
 					) : (
-						<span className="flex-grow w-[60%] text-md text-theme-text-primary flex justify-start text-left">
+						<span className="grow w-[60%] text-md text-theme-text-primary flex justify-start text-left">
 							{text}
 						</span>
 					)}

@@ -150,7 +150,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				<input
 					type="text"
 					{...register("title")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -162,7 +162,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				</p>
 				<textarea
 					{...register("description")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -172,7 +172,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				<input
 					type="number"
 					{...register("extraLines")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>

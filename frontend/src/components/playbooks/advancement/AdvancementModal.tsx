@@ -418,7 +418,7 @@ function MoveWriter({
 			<input
 				type="text"
 				{...register("title")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 
 			<p>
@@ -430,7 +430,7 @@ function MoveWriter({
 			</p>
 			<textarea
 				{...register("text")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 
 			<p>
@@ -444,13 +444,13 @@ function MoveWriter({
 				<input
 					type="number"
 					{...register("numberChecks")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 				<p>Lines:</p>
 				<input
 					type="number"
 					{...register("numberLines")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 			</div>
 			<ConfirmChoice onClick={handleSubmit(onSubmit)} />
@@ -598,7 +598,7 @@ function AdjustStats({
 								defaultValue={value}
 								disabled={cinderVersion}
 								{...register(ability, { valueAsNumber: true })}
-								className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+								className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 							/>
 						</div>
 					))}

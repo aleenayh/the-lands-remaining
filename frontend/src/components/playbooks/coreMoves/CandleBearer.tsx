@@ -394,11 +394,11 @@ function Candle({ character, index }: { character: Character; index: number }) {
 						className="relative flex flex-col"
 					>
 						{candle.checks >= index + 1 ? (
-							<div className="h-8 w-8 flex justify-center items-center -ml-[0.50rem] mt-2">
+							<div className="h-8 w-8 flex justify-center items-center ml-[-0.5rem] mt-2">
 								<Flame color={colorFromTheme()} />
 							</div>
 						) : (
-							<div className="h-8 w-8 flex justify-center items-center -ml-[0.50rem] mt-2" />
+							<div className="h-8 w-8 flex justify-center items-center ml-[-0.5rem] mt-2" />
 						)}
 
 						<input
