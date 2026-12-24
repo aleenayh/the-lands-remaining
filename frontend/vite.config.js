@@ -6,7 +6,9 @@ import svgr from "vite-plugin-svgr";
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(),
+    tailwindcss({
+      corePlugins: { preflight: false },
+    }),
     svgr({
       svgrOptions: {
         exportType: "named",
