@@ -345,8 +345,8 @@ function SelectOrEdit({
 	const handleBlur = (
 		e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
 	) => {
-		const value = e.target.value;
-		if (!allOptions.includes(value.trim())) {
+		const value = e.target.value.trim();
+		if (!allOptions.includes(value)) {
 			setAllOptions((prevOptions) => [...prevOptions, value]);
 		}
 		onChange(e);
