@@ -217,7 +217,7 @@ function CustomMysteryForm({
 										defaultValue={question.text}
 										{...register(`questions.${index}.text`)}
 										required
-										className="flex-grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+										className="grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									/>
 								</div>
 								<div className="flex gap-2 items-center w-fit">
@@ -243,7 +243,7 @@ function CustomMysteryForm({
 										type="text"
 										defaultValue={question.opportunity}
 										{...register(`questions.${index}.opportunity`)}
-										className="w-full flex-grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+										className="w-full grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									/>
 								</div>
 							</div>

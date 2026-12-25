@@ -316,7 +316,7 @@ function ClueSection() {
 			<div className="flex flex-col justify-start items-start text-left gap-2 w-full">
 				<div
 					key={"header-row"}
-					className="hidden md:grid grid-cols-[20px_20px_1fr] gap-4 text-xs whitespace-nowrap overflow-ellipsis items-center w-full"
+					className="hidden md:grid grid-cols-[20px_20px_1fr] gap-4 text-xs whitespace-nowrap text-ellipsis items-center w-full"
 				>
 					<span className="text-left -rotate-45">Explained</span>
 					<span className="text-left -rotate-45">Remove</span>
@@ -357,7 +357,7 @@ function ClueSection() {
 				<input
 					type="text"
 					placeholder="Add clue..."
-					className="flex-grow"
+					className="grow"
 					{...register("customClue")}
 				/>
 				<GlassyButton onClick={handleSubmit(addCustomClue)}>Add</GlassyButton>

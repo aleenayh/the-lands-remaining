@@ -175,7 +175,7 @@ function MoveDisplay({
 							disabled={!editable}
 							onChange={(e) => updateLineLocal(lineIndex, e.target.value)}
 							onBlur={syncLines}
-							className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+							className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 						/>
 					) : (
 						<p

@@ -79,7 +79,7 @@ export function JourneySheet({
 									<input
 										type="text"
 										placeholder="Add new journey..."
-										className="flex-grow"
+										className="grow"
 										{...register("journeyName")}
 									/>
 									<button

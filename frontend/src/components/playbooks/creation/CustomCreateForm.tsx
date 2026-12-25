@@ -168,7 +168,7 @@ export function CustomCreateForm() {
 							<input
 								{...register("name")}
 								type="text"
-								className="border px-2 py-1 flex-grow"
+								className="border px-2 py-1 grow"
 							/>
 							<label htmlFor="pronouns" className="text-xs italic">
 								Pronouns
@@ -176,7 +176,7 @@ export function CustomCreateForm() {
 							<input
 								{...register("pronouns")}
 								type="text"
-								className="border px-2 py-1 flex-grow"
+								className="border px-2 py-1 grow"
 							/>
 							<div className="h-6" />
 
@@ -189,7 +189,7 @@ export function CustomCreateForm() {
 							<input
 								{...register("look")}
 								type="text"
-								className="border px-2 py-1 flex-grow"
+								className="border px-2 py-1 grow"
 							/>
 							<div className="h-6" />
 
@@ -199,7 +199,7 @@ export function CustomCreateForm() {
 							<input
 								{...register("ritual")}
 								type="text"
-								className="border px-2 py-1 flex-grow"
+								className="border px-2 py-1 grow"
 							/>
 
 							<div className="h-6" />
@@ -241,7 +241,7 @@ export function CustomCreateForm() {
 												type="number"
 												defaultValue={value}
 												{...register(`stats.${stat}`, { valueAsNumber: true })}
-												className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+												className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 											/>
 										</div>
 									))}
@@ -878,7 +878,7 @@ function WriteMoveModal({
 			<input
 				type="text"
 				{...register("title")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 
 			<p>
@@ -890,7 +890,7 @@ function WriteMoveModal({
 			</p>
 			<textarea
 				{...register("text")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 
 			<p>
@@ -904,13 +904,13 @@ function WriteMoveModal({
 				<input
 					type="number"
 					{...register("numberChecks")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 				<p>Lines:</p>
 				<input
 					type="number"
 					{...register("numberLines")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 			</div>
 			<button
@@ -971,7 +971,7 @@ function AddRelicModal({
 				<input
 					type="text"
 					{...register("title")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -983,7 +983,7 @@ function AddRelicModal({
 				</p>
 				<textarea
 					{...register("text")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -993,7 +993,7 @@ function AddRelicModal({
 				<input
 					type="number"
 					{...register("extraLines")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent flex-grow"
+					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<button

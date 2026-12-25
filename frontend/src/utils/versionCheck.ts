@@ -7,7 +7,7 @@
  * Falls back to empty string if not set
  */
 export function getLocalSchemaVersion(): string {
-	return process.env.REACT_APP_SCHEMA_VERSION || "";
+	return import.meta.env.VITE_SCHEMA_VERSION || "";
 }
 
 /**

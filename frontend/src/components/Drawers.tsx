@@ -137,7 +137,7 @@ export function MobileDrawerNavigation() {
 				{tabKeys.map((tab) => (
 					<button
 						type="button"
-						className={`mobileNavButton ${tab === "home" ? "flex-1 scale-125 z-[15] bg-theme-bg-accent" : "scale-100 z-10"}`}
+						className={`mobileNavButton ${tab === "home" ? "flex-1 scale-125 z-15 bg-theme-bg-accent" : "scale-100 z-10"}`}
 						onClick={() => closeAllExcept(tab)}
 						key={tab}
 					>

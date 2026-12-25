@@ -77,11 +77,11 @@ export function ControlledSection({
 				</button>
 			</h2>
 			<div
-				className={`flex flex-col gap-2 w-full min-w-0 overflow-hidden break-words relative ${isCollapsed ? "h-0 opacity-0" : "h-auto opacity-100"} ${withDecoration ? "border-2 border-theme-border-accent rounded-tl-lg rounded-br-lg" : ""} ${withDecoration && !isCollapsed ? "py-4 px-8 " : ""}`}
+				className={`flex flex-col gap-2 w-full min-w-0 overflow-hidden wrap-break-word relative ${isCollapsed ? "h-0 opacity-0" : "h-auto opacity-100"} ${withDecoration ? "border-2 border-theme-border-accent rounded-tl-lg rounded-br-lg" : ""} ${withDecoration && !isCollapsed ? "py-4 px-8 " : ""}`}
 			>
 				{children}
 				{withDecoration && (
-					<div className="absolute inset-0 h-full w-full pointer-events-none -z-[1]">
+					<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">
 						<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
 						<BorderIcon className="text-theme-border-accent absolute bottom-0 left-0 w-12 h-12 transform " />
 					</div>

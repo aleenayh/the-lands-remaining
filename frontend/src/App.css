@@ -1,6 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-theme-bg-primary: var(--color-bg-primary);
+  --color-theme-bg-secondary: var(--color-bg-secondary);
+  --color-theme-bg-accent: var(--color-bg-accent);
+
+  --color-theme-text-primary: var(--color-text-primary);
+  --color-theme-text-secondary: var(--color-text-secondary);
+  --color-theme-text-muted: var(--color-text-muted);
+  --color-theme-text-accent: var(--color-text-accent);
+
+  --color-theme-border: var(--color-border);
+  --color-theme-border-accent: var(--color-border-accent);
+
+  --color-theme-accent-primary: var(--color-accent-primary);
+  --color-theme-accent-secondary: var(--color-accent-secondary);
+}
+
+body {
+  margin: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
 @font-face {
   font-family: "Metamorphous";
-  src: url("../public/fonts/Metamorphous-Regular.ttf") format("truetype");
+  src: url("/fonts/Metamorphous-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -8,7 +41,7 @@
 
 @font-face {
   font-family: "Questrial";
-  src: url("../public/fonts/Questrial-Regular.ttf") format("truetype");
+  src: url("/fonts/Questrial-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -32,7 +65,7 @@
   --color-accent-primary: #52557a;
   --bg-image:
     linear-gradient(to left, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05)),
-    url("../public/assets/backgrounds/fog.png");
+    url("/assets/backgrounds/fog.png");
   --bg-size: contain;
   --bg-position: bottom left;
   --bg-repeat: no-repeat;
@@ -60,7 +93,7 @@
 
   --color-accent-primary: #5c7a52;
 
-  --bg-image: url("../public/assets/backgrounds/treeline.svg");
+  --bg-image: url("/assets/backgrounds/treeline.svg");
   --bg-size: contain;
   --bg-position: bottom;
   --bg-repeat: no-repeat;
@@ -83,7 +116,7 @@
 
   --color-accent-primary: hsl(191 80% 60%);
 
-  --bg-image: url("../public/assets/backgrounds/waves-3.svg");
+  --bg-image: url("/assets/backgrounds/waves-3.svg");
   --bg-position: bottom left;
   --bg-image-opacity: 0.4;
   --bg-image-mask: linear-gradient(
@@ -109,7 +142,7 @@
   --color-border: #ff6600;
   --color-border-accent: #ff8000;
   --color-accent-primary: #ffaa00;
-  --bg-image: url("../public/assets/backgrounds/diamonds.svg");
+  --bg-image: url("/assets/backgrounds/diamonds.svg");
   --bg-size: auto 400px;
   --bg-position: bottom;
   --bg-repeat: repeat-x;
@@ -130,7 +163,7 @@
   --color-border-accent: #3f789e;
   --color-accent-primary: #0080c0;
 
-  --bg-image: url("../public/assets/backgrounds/deadtree.svg");
+  --bg-image: url("/assets/backgrounds/deadtree.svg");
   --bg-size: contain;
   --bg-position: bottom;
   --bg-repeat: no-repeat;
