@@ -19,13 +19,8 @@ export default defineConfig({
       include: "**/*.svg",
     }),
   ],
-  css: {
-    postcss: {
-      plugins: [],
-    },
-  },
   build: {
-    outDir: "build", // CRA's default build output
+    outDir: "build",
   },
   resolve: {
     tsconfigPaths: true,
