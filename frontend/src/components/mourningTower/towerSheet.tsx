@@ -1,64 +1,30 @@
-import { AnimatePresence } from "framer-motion";
-import { Dialog, Tooltip } from "radix-ui";
+import { Dialog } from "radix-ui";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { Divider } from "../shared/Divider";
 import { Section } from "../shared/Section";
-import { StyledTooltip } from "../shared/Tooltip";
+import { cleanBlockToSingleString } from "../shared/utils";
 import { Alcove } from "./Alcove";
 import { anchoresses } from "./content";
-import { ReactComponent as TowerIcon } from "./tower.svg";
 import type { AnchoressContent } from "./types";
-import { cleanBlockToSingleString } from "../shared/utils";
 
-export function TowerSheet({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function TowerSheet() {
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			<Tooltip.Root>
-				<Tooltip.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Open Mourning Tower"
-						className="drawerButton hidden md:block"
-						onClick={() => setIsOpen(!isOpen)}
-					>
-						<TowerIcon className="w-full h-full" />
-					</button>
-				</Tooltip.Trigger>
-				<Tooltip.Portal>
-					<Tooltip.Content className="z-30 pl-1" side="right">
-						<StyledTooltip>Mourning Tower</StyledTooltip>
-					</Tooltip.Content>
-				</Tooltip.Portal>
-			</Tooltip.Root>
-			<AnimatePresence>
-				{isOpen && (
-					<BorderedTray>
-						<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-						<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
-							The Mourning Tower
-						</h1>
-						<div className="flex flex-col gap-2 justify-start items-center h-full overflow-y-auto">
-							<Supplicants />
-							<Divider />
-							<Alcove />
-							<Divider />
-							<Anchoresses />
-						</div>
-					</BorderedTray>
-				)}
-			</AnimatePresence>
-		</div>
+		<DecorativeBorder>
+			<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
+				The Mourning Tower
+			</h1>
+			<div className="flex flex-col gap-2 justify-start items-center h-full overflow-y-auto">
+				<Supplicants />
+				<Divider />
+				<Alcove />
+				<Divider />
+				<Anchoresses />
+			</div>
+		</DecorativeBorder>
 	);
 }
 

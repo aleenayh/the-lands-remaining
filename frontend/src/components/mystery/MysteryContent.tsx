@@ -285,7 +285,7 @@ export function CountdownItem({
 			style={{ transform: `translateY(${yOffset}px) rotate(${rotation}deg)` }}
 		>
 			<div
-				className={`w-10 h-10 bg-theme-bg-secondary rounded-full ${filled ? `text-theme-text-accent` : `text-theme-bg-accent`}`}
+				className={`w-10 h-10 ${filled ? `text-theme-text-accent` : `text-theme-bg-accent`}`}
 			>
 				{icon}
 			</div>

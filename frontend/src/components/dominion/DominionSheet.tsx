@@ -1,5 +1,4 @@
-import { AnimatePresence } from "framer-motion";
-import { Dialog, Tooltip } from "radix-ui";
+import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
@@ -7,21 +6,12 @@ import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 import type { Dominion } from "../mystery/types";
 import { parseStaticText } from "../playbooks/utils";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { GlassyButton } from "../shared/GlassyButton";
 import { Section } from "../shared/Section";
-import { StyledTooltip } from "../shared/Tooltip";
 import { DominionMysteries } from "./content";
-import { ReactComponent as CrownIcon } from "./crown.svg";
 
-export function DominionSheet({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function DominionSheet() {
 	const {
 		gameState,
 		user: { role },
@@ -29,37 +19,9 @@ export function DominionSheet({
 	const dominionMystery = gameState.dominion;
 	if (!dominionMystery && role !== PlayerRole.KEEPER) return null;
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			{(dominionMystery || role === PlayerRole.KEEPER) && (
-				<Tooltip.Root>
-					<Tooltip.Trigger asChild>
-						<button
-							type="button"
-							aria-label="Open Lord Question & Clues"
-							className="drawerButton hidden md:block"
-							onClick={() => setIsOpen(!isOpen)}
-						>
-							<CrownIcon className="w-full h-full" />
-						</button>
-					</Tooltip.Trigger>
-					<Tooltip.Portal>
-						<Tooltip.Content className="z-30 pl-1" side="right">
-							<StyledTooltip>Lord Question & Clues</StyledTooltip>
-						</Tooltip.Content>
-					</Tooltip.Portal>
-				</Tooltip.Root>
-			)}
-			<AnimatePresence>
-				{isOpen && (
-					<div>
-						<BorderedTray>
-							<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-							<InteriorDominion />
-						</BorderedTray>
-					</div>
-				)}
-			</AnimatePresence>
-		</div>
+		<DecorativeBorder>
+			<InteriorDominion />
+		</DecorativeBorder>
 	);
 }
 

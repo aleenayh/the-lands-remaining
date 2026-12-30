@@ -1,63 +1,28 @@
-import { AnimatePresence } from "framer-motion";
 import { Switch, Tooltip } from "radix-ui";
 import { useId } from "react";
 import { usePreferences } from "../../context/PreferencesContext";
 import { ReactComponent as Logo } from "../assets/tlr-logo.svg";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
-import { Divider } from "../shared/Divider";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
+import { ThinDivider } from "../shared/Divider";
 import { StyledTooltip } from "../shared/Tooltip";
-import { ReactComponent as CogIcon } from "./cog.svg";
 import { GameInfo } from "./GameInfo";
 
-export function SettingsPane({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function SettingsPane() {
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			<Tooltip.Root>
-				<Tooltip.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Open game settings"
-						className="drawerButton hidden md:block"
-						onClick={() => setIsOpen(!isOpen)}
-					>
-						<CogIcon className="w-full h-full" />
-					</button>
-				</Tooltip.Trigger>
-				<Tooltip.Portal>
-					<Tooltip.Content className="z-30 pl-1" side="right">
-						<StyledTooltip>Settings</StyledTooltip>
-					</Tooltip.Content>
-				</Tooltip.Portal>
-			</Tooltip.Root>
-			<AnimatePresence>
-				{isOpen && (
-					<BorderedTray>
-						<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-						<div className="sticky flex flex-col justify-start items-center pointer-events-none">
-							<Logo className="w-1/3 h-auto mx-auto mb-4" />
-							<h1 className="text-2xl font-bold text-theme-text-accent">
-								Settings
-							</h1>
-						</div>
-						<div className="flex flex-col gap-10 justify-between h-full">
-							<ThemeSelector />
-							<PreferencesControls />
-							<Divider />
-							<GameInfo />
-							<Divider />
-							<Credits />
-						</div>
-					</BorderedTray>
-				)}
-			</AnimatePresence>
-		</div>
+		<DecorativeBorder>
+			<div className="sticky flex flex-col justify-start items-center pointer-events-none">
+				<Logo className="w-1/4 h-auto mx-auto mb-4" />
+				<h1 className="text-2xl font-bold text-theme-text-accent">Settings</h1>
+			</div>
+			<div className="flex flex-col gap-4 justify-between h-full overflow-y-scroll">
+				<ThemeSelector />
+				<PreferencesControls />
+				<ThinDivider />
+				<GameInfo />
+				<ThinDivider />
+				<Credits />
+			</div>
+		</DecorativeBorder>
 	);
 }
 
@@ -74,7 +39,7 @@ function ThemeSelector() {
 	return (
 		<div>
 			<h2 className="text-lg font-bold text-theme-text-accent">Change Theme</h2>
-			<div className="flex flex-col md:grid md:grid-cols-2 gap-2 justify-center items-center md:justify-start text-left">
+			<div className="flex flex-col md:grid md:grid-cols-2 gap-1 justify-center items-center md:justify-start text-left">
 				<label htmlFor={`${themeId}-elegy`} className="cursor-pointer">
 					<input
 						id={`${themeId}-elegy`}

@@ -1,97 +1,110 @@
-import { useState } from "react";
+import { type ReactElement, useMemo, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
-import { MobileDrawerNavigation } from "../Drawers";
-import { KeeperPill } from "../keeper/KeeperPill";
 import { KeeperSummary } from "../keeper/KeeperSummary";
-import { CopyInvite } from "../settings/GameInfo";
 import { GlassyButton } from "../shared/GlassyButton";
 import { playbookBases } from "./content";
+import { getIconFor } from "./content/icons/getIconForEmber";
 import { CharacterCreateForm } from "./creation/CharacterCreateForm";
 import { CustomCreateForm } from "./creation/CustomCreateForm";
 import { PlaybookExpanded } from "./PlaybookExpanded";
 import { PlaybookPane } from "./PlaybookPane";
 import { type Character, type playbookKey, playbookKeys } from "./types";
 
+type Tab = {
+	title: string;
+	icon: ReactElement;
+	content: ReactElement;
+};
+
 export function CharacterOverview() {
 	const {
 		user,
 		gameState: { players = [] },
-		updateGameState,
 	} = useGame();
-	const myCharacter = players.find(
-		(player) => player.id === user.id,
-	)?.character;
-	const otherCharacters = players
-		.filter((player) => player.id !== user.id)
+	const characters = players
 		.map((player) => player.character)
 		.filter((character): character is Character => character !== null);
 
-	const setRoleToKeeper = () => {
-		updateGameState({
-			players: players.map((player) => {
-				if (player.id === user.id) {
-					return { ...player, role: PlayerRole.KEEPER };
-				}
-				return player;
-			}),
-		});
-	};
+	const myCharacter = characters.find(
+		(character) => character.playerId === user.id,
+	);
+	const showCreate = !myCharacter && user.role !== PlayerRole.KEEPER;
+
+	const tabs: Tab[] = [
+		{
+			title: "Overview",
+			icon: (
+				<img src="/gauntlet-logo.png" alt="Overview" height={24} width={24} />
+			),
+			content: <KeeperSummary />,
+		},
+		...characters.map((character) => {
+			const myChar = character.playerId === user.id;
+			return {
+				title: character.name,
+				icon: getIconFor(character.playbook),
+				content: myChar ? (
+					<PlaybookExpanded character={character} />
+				) : (
+					<PlaybookPane character={character} />
+				),
+			};
+		}),
+	];
+
+	const initialTab =
+		user.role === PlayerRole.KEEPER || !myCharacter
+			? "Overview"
+			: myCharacter.name;
+	const [activeTab, setActiveTab] = useState<Tab>(
+		tabs.find((tab) => tab.title === initialTab) ?? tabs[0],
+	);
 
 	return (
-		<div className="flex flex-col h-full w-full overflow-hidden gap-3">
-			<h1 className="text-2xl font-bold text-center text-theme-text-accent shrink-0 flex flex-col justify-evenly md:flex-row">
-				<div className="w-0 h-0 md:w-1/3" />
-				<span className="w-full md:w-2/3 text-md text-theme-text-primary flex justify-center">
-					Character Keeper
-				</span>
-				{user.role === PlayerRole.KEEPER ? (
-					<KeeperPill />
-				) : (
-					<div className="w-0 h-0 md:w-1/3" />
-				)}
-			</h1>
-			{user.role === PlayerRole.KEEPER && <KeeperSummary />}
-			<div className="flex flex-1 min-h-0 overflow-hidden gap-1 max-w-[1800px] mx-auto mb-6 md:mb-2 ">
-				{/* Other players' playbooks - takes up ~60% width, shows up to 4 in a grid */}
-				{otherCharacters.length > 0 ? (
-					<div
-						className={`hidden  min-w-0 md:grid gap-2 auto-rows-fr overflow-hidden grid-cols-[repeat(auto-fit,minmax(200px,1fr))]      ${user.role === PlayerRole.KEEPER ? "w-full" : otherCharacters.length === 1 ? "w-[50%]" : "w-[60%]"}`}
-					>
-						{otherCharacters.map((character) => (
-							<div key={character.playerId} className="min-h-0 overflow-hidden">
-								<PlaybookPane character={character} />
-							</div>
-						))}
-					</div>
-				) : (
-					<div
-						className={`hidden h-full md:flex justify-center items-center text-center text-sm text-theme-text-muted p-10 ${user.role === PlayerRole.KEEPER ? "w-full" : "w-[60%]"}`}
-					>
-						<CopyInvite />
-					</div>
-				)}
-
-				{/* Your playbook - slightly larger, takes ~40% width */}
-				{user.role !== PlayerRole.KEEPER && (
-					<div
-						className={`w-full min-w-0 min-h-0 overflow-hidden ${otherCharacters.length > 1 ? "md:w-[40%]" : "md:w-[50%]"}`}
-					>
-						{myCharacter ? (
-							<PlaybookExpanded character={myCharacter} />
-						) : (
-							<CharacterCreationStarter onCollapse={() => setRoleToKeeper()} />
-						)}
-					</div>
-				)}
+		<div className="m-0 flex flex-col h-full w-0 md:w-1/2 z-5 overflow-hidden gap-0">
+			{showCreate && <CharacterCreationStarter />}
+			<div className="grid grid-cols-5">
+				{tabs.map((tab) => {
+					return (
+						<button
+							type="button"
+							key={`navbutton-${tab.title}`}
+							onClick={() => setActiveTab(tab)}
+							className={`border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex gap-2 items-center justify-center" ${tab.title === activeTab.title ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
+						>
+							<div className="h-full w-6 p-0">{tab.icon}</div>{" "}
+							<span className="text-sm whitespace-nowrap">
+								{truncateText({ text: tab.title })}
+							</span>
+						</button>
+					);
+				})}
 			</div>
-			<MobileDrawerNavigation />
+			{/* TODO figure out why input checkboxes aren't showing clicked in the expanded playbook */}
+			{activeTab.content}
 		</div>
 	);
 }
 
-function CharacterCreationStarter({ onCollapse }: { onCollapse: () => void }) {
-	const { gameState } = useGame();
+function truncateText({
+	text,
+	maxLength = 12,
+}: {
+	text: string;
+	maxLength?: number;
+}) {
+	if (text.length <= maxLength) {
+		return text;
+	} else {
+		const truncated = text.slice(0, maxLength);
+		return `${truncated}…`;
+	}
+}
+
+//TODO put this in a popup flow
+function CharacterCreationStarter() {
+	const { gameState, updateGameState, user } = useGame();
 	const [key, setKey] = useState<playbookKey | null>(null);
 	const activeEmbers = gameState.players
 		.filter((player) => player.character !== null)
@@ -102,6 +115,17 @@ function CharacterCreationStarter({ onCollapse }: { onCollapse: () => void }) {
 	const floatKeeperToTop = !gameState.players.some(
 		(player) => player.role === PlayerRole.KEEPER,
 	);
+
+	const setRoleToKeeper = () => {
+		updateGameState({
+			players: gameState.players.map((player) => {
+				if (player.id === user.id) {
+					return { ...player, role: PlayerRole.KEEPER };
+				}
+				return player;
+			}),
+		});
+	};
 
 	return (
 		<div className="border-2 border-theme-border-accent rounded-lg p-4 h-full flex flex-col overflow-hidden">
@@ -128,7 +152,7 @@ function CharacterCreationStarter({ onCollapse }: { onCollapse: () => void }) {
 						Choose an Ember
 					</h1>
 					{floatKeeperToTop && (
-						<GlassyButton key="keeper" onClick={() => onCollapse()}>
+						<GlassyButton key="keeper" onClick={setRoleToKeeper}>
 							Play as Keeper (No Character)
 						</GlassyButton>
 					)}
@@ -151,7 +175,7 @@ function CharacterCreationStarter({ onCollapse }: { onCollapse: () => void }) {
 							);
 						})}
 						{!floatKeeperToTop && (
-							<GlassyButton key="keeper" onClick={() => onCollapse()}>
+							<GlassyButton key="keeper" onClick={() => setRoleToKeeper()}>
 								Play as Keeper (No Character)
 							</GlassyButton>
 						)}

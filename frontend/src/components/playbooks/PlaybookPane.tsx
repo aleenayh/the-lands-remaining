@@ -16,7 +16,7 @@ import type { Character } from "./types";
 
 export function PlaybookPane({ character }: { character: Character }) {
 	return (
-		<DecorativeBorder className="bg-theme-bg-primary flex flex-col gap-2">
+		<DecorativeBorder>
 			<div className="w-full flex flex-col justify-center items-center border-b border-theme-border">
 				<h2 className="text-lg whitespace-normal text-balance font-bold text-theme-text-accent shrink-0 truncate mx-6">
 					{character.name}
@@ -32,21 +32,21 @@ export function PlaybookPane({ character }: { character: Character }) {
 				</Section>
 				<AbilityBoxes stats={character.abilities} abbreviate />
 				<ExperienceTracker character={character} />
-				<Section title="Moves" collapsible>
+				<Section minify title="Moves" collapsible>
 					<Moves character={character} />
 					<Divider />
 				</Section>
-				<Section title="Relics & Equipment" collapsible>
+				<Section minify title="Relics & Equipment" collapsible>
 					<Relics character={character} />
 					<Divider />
 				</Section>
-				<Section title="Fires & Cinders" collapsible>
+				<Section minify title="Fires & Cinders" collapsible>
 					<Fires character={character} />
 					<Divider />
 					<Cinders character={character} />
 					<Divider />
 				</Section>
-				<Section title="Questions" collapsible>
+				<Section minify title="Questions" collapsible>
 					<Questions character={character} />
 					<Divider />
 				</Section>

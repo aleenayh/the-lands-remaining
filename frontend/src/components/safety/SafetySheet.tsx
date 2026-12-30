@@ -1,69 +1,34 @@
-import { AnimatePresence } from "framer-motion";
-import { Dialog, Tooltip } from "radix-ui";
+import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
 import { useGame } from "../../context/GameContext";
 import { ReactComponent as BorderIcon } from "../assets/border.svg";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { Divider } from "../shared/Divider";
-import { StyledTooltip } from "../shared/Tooltip";
-import { ReactComponent as HeartShieldIcon } from "./heartshield.svg";
 
-export function SafetyPane({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function SafetyPane() {
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			<Tooltip.Root>
-				<Tooltip.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Open settings"
-						className="drawerButton hidden md:block"
-						onClick={() => setIsOpen(!isOpen)}
-					>
-						<HeartShieldIcon className="w-full h-full" />
-					</button>
-				</Tooltip.Trigger>
-				<Tooltip.Portal>
-					<Tooltip.Content className="z-30 pl-1" side="right">
-						<StyledTooltip>Safety Tools</StyledTooltip>
-					</Tooltip.Content>
-				</Tooltip.Portal>
-			</Tooltip.Root>
-			<AnimatePresence>
-				{isOpen && (
-					<BorderedTray>
-						<CloseTrayButton close={() => setIsOpen(!isOpen)} />
+		<DecorativeBorder>
+			<h1 className="text-2xl font-bold text-theme-text-accent mb-6">
+				Safety Tools
+			</h1>
+			<div className="flex flex-col gap-4 justify-start items-center h-full overflow-y-auto">
+				<p className="text-balance text-sm">
+					No game is more important than the people playing it. Your game may
+					use any safety tools you wish, but the Gauntlet typically recommends
+					the Open Door Policy, the X-Card, and Lines and Veils. Each are
+					explained below, and this app includes support to share Lines and
+					Veils between players.
+				</p>
 
-						<h1 className="text-2xl font-bold text-theme-text-accent mb-6">
-							Safety Tools
-						</h1>
-						<div className="flex flex-col gap-4 justify-start items-center h-full overflow-y-auto">
-							<p className="text-balance text-sm">
-								No game is more important than the people playing it. Your game
-								may use any safety tools you wish, but the Gauntlet typically
-								recommends the Open Door Policy, the X-Card, and Lines and
-								Veils. Each are explained below, and this app includes support
-								to share Lines and Veils between players.
-							</p>
-
-							<LinesAndVeils />
-							<Divider />
-							<AddLineOrVeilForm />
-							<Divider />
-							<ExplainerSections />
-						</div>
-					</BorderedTray>
-				)}
-			</AnimatePresence>
-		</div>
+				<LinesAndVeils />
+				<Divider />
+				<AddLineOrVeilForm />
+				<Divider />
+				<ExplainerSections />
+			</div>
+		</DecorativeBorder>
 	);
 }
 
