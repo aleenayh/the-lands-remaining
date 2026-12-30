@@ -151,7 +151,7 @@ function MultipleAscendInteriorTexts({
 				{options.map((option) => (
 					<button
 						type="button"
-						className={`w-full bg-theme-bg-accent text-sm text-theme-text-accent px-4 py-2 border rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent ${ascendText === ascendTheThroneContent[option] ? "font-bold border-theme-border-primary text-theme-accent bg-theme-bg-accent" : "border-transparent bg-theme-bg-primary"}`}
+						className={`w-full bg-theme-bg-accent text-sm text-theme-text-accent px-4 py-2 border  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent ${ascendText === ascendTheThroneContent[option] ? "font-bold border-theme-border-primary text-theme-accent bg-theme-bg-accent" : "border-transparent bg-theme-bg-primary"}`}
 						onClick={() => setAscendText(ascendTheThroneContent[option])}
 						key={option}
 					>

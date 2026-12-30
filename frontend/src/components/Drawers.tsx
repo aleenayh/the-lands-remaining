@@ -76,7 +76,6 @@ const tabs: Tab[] = [
 	},
 ];
 
-//TODO TODO TODO TODO TODO TODO
 export function MobileView() {
 	const [activeContent, setActiveContent] = useState("main");
 

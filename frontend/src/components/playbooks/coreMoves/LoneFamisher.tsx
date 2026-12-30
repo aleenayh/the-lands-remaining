@@ -134,7 +134,7 @@ export function CoreMoveLoneFamisher({ character }: { character: Character }) {
 						type="button"
 						onClick={takeCondition}
 						disabled={conditionsFull}
-						className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary rounded-lg p-2 ${conditionsFull ? "bg-theme-bg-accent text-theme-text-accent cursor-not-allowed" : ""}`}
+						className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary  p-2 ${conditionsFull ? "bg-theme-bg-accent text-theme-text-accent cursor-not-allowed" : ""}`}
 					>
 						Become {nextHungerCondition}
 					</button>

@@ -3,6 +3,10 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useGame } from "../../context/GameContext";
 import { Divider } from "../shared/Divider";
+import {
+	cleanBlockToSingleString,
+	cleanBlockToStringArrays,
+} from "../shared/utils";
 import { CountdownItem } from "./MysteryContent";
 import {
 	generateMysteryId,
@@ -10,10 +14,6 @@ import {
 	MysteryTheme,
 	type Question,
 } from "./types";
-import {
-	cleanBlockToSingleString,
-	cleanBlockToStringArrays,
-} from "../shared/utils";
 
 type AddMysteryFormInputs = {
 	title: string;
@@ -31,7 +31,7 @@ export function AddMystery() {
 			<Dialog.Trigger asChild>
 				<button
 					type="button"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100"
 				>
 					Add Mystery
 				</button>
@@ -65,7 +65,7 @@ export function EditMystery({ mystery }: { mystery: Mystery }) {
 			<Dialog.Trigger asChild>
 				<button
 					type="button"
-					className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1 rounded-lg text-sm text-theme-text-secondary hover:text-theme-text-primary"
+					className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1  text-sm text-theme-text-secondary hover:text-theme-text-primary"
 				>
 					Edit Mystery
 				</button>
@@ -182,7 +182,7 @@ function CustomMysteryForm({
 					type="text"
 					{...register("title")}
 					required
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+					className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 				/>
 				<Divider />
 				<label
@@ -193,7 +193,7 @@ function CustomMysteryForm({
 				</label>
 				<textarea
 					{...register("intro")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+					className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 				/>
 				<Divider />
 				<div className="flex flex-col gap-2">
@@ -217,7 +217,7 @@ function CustomMysteryForm({
 										defaultValue={question.text}
 										{...register(`questions.${index}.text`)}
 										required
-										className="grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+										className="grow border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									/>
 								</div>
 								<div className="flex gap-2 items-center w-fit">
@@ -230,7 +230,7 @@ function CustomMysteryForm({
 										{...register(`questions.${index}.complexity`)}
 										min={1}
 										max={10}
-										className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+										className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									/>
 								</div>
 							</div>
@@ -243,7 +243,7 @@ function CustomMysteryForm({
 										type="text"
 										defaultValue={question.opportunity}
 										{...register(`questions.${index}.opportunity`)}
-										className="w-full grow border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+										className="w-full grow border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									/>
 								</div>
 							</div>
@@ -254,7 +254,7 @@ function CustomMysteryForm({
 						<button
 							type="button"
 							onClick={() => addQuestion()}
-							className="w-1/2 mx-auto bg-theme-bg-accent text-theme-text-accent p-1 md:px-4 md:py-2 rounded-lg opacity-80 hover:opacity-100"
+							className="w-1/2 mx-auto bg-theme-bg-accent text-theme-text-accent p-1 md:px-4 md:py-2  opacity-80 hover:opacity-100"
 						>
 							Add Question
 						</button>
@@ -262,7 +262,7 @@ function CustomMysteryForm({
 						<button
 							type="button"
 							onClick={() => removeQuestion()}
-							className="w-1/2 mx-auto bg-theme-bg-accent text-theme-text-accent p-1 md:px-4 md:py-2 rounded-lg opacity-80 hover:opacity-100"
+							className="w-1/2 mx-auto bg-theme-bg-accent text-theme-text-accent p-1 md:px-4 md:py-2  opacity-80 hover:opacity-100"
 						>
 							Remove Question
 						</button>
@@ -275,7 +275,7 @@ function CustomMysteryForm({
 						<label htmlFor="theme">Select Countdown Theme</label>
 						<select
 							{...register("theme")}
-							className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+							className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 						>
 							{Object.values(MysteryTheme).map((theme) => (
 								<option key={theme} value={theme}>
@@ -291,7 +291,7 @@ function CustomMysteryForm({
 							{...register("countdownTotal")}
 							min={0}
 							max={10}
-							className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+							className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 						/>
 					</div>
 				</div>
@@ -304,7 +304,7 @@ function CustomMysteryForm({
 				<Divider />
 				<button
 					type="submit"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100"
 				>
 					{mystery ? "Save Mystery" : "Add Mystery"}
 				</button>

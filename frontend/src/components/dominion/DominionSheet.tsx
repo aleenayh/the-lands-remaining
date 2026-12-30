@@ -68,7 +68,7 @@ export function InteriorDominion() {
 					</div>
 					<ClueSection />
 					{role === PlayerRole.KEEPER && (
-						<div className="flex flex-col gap-2 mt-8 border border-theme-border-accent rounded-lg p-4 overflow-y-auto">
+						<div className="flex flex-col gap-2 mt-8 border border-theme-border-accent p-4 overflow-y-auto">
 							<h2 className="text-xl font-bold text-theme-text-accent">
 								Keeper Materials
 							</h2>
@@ -92,7 +92,7 @@ export function InteriorDominion() {
 								))}
 							</Section>
 							<Dialog.Root open={modalOpen} onOpenChange={setModalOpen}>
-								<Dialog.Trigger className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100">
+								<Dialog.Trigger className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100">
 									Change Dominion
 								</Dialog.Trigger>
 								<Dialog.Portal>
@@ -182,13 +182,13 @@ function DominionMysteryForm({
 			<div className="w-full flex gap-2 items-center justify-center">
 				<button
 					type="submit"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 				>
 					Confirm
 				</button>
 				<button
 					type="button"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					onClick={() => {
 						updateGameState({ dominion: null });
 					}}

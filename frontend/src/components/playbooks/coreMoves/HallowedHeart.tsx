@@ -138,12 +138,12 @@ function ChooseVirtue({ character }: { character: Character }) {
 						onBlur(e.currentTarget.value);
 					}
 				}}
-				className="w-full border text-sm px-2 py-1 rounded-lg bg-theme-bg-secondary  hover:bg-theme-bg-accent hover:text-theme-text-accent grow whitespace-normal text-theme-text-secondary border-theme-border placeholder:text-theme-text-secondary placeholder:text-center placeholder:opacity-70"
+				className="w-full border text-sm px-2 py-1  bg-theme-bg-secondary  hover:bg-theme-bg-accent hover:text-theme-text-accent grow whitespace-normal text-theme-text-secondary border-theme-border placeholder:text-theme-text-secondary placeholder:text-center placeholder:opacity-70"
 			/>
 			<button
 				type="button"
 				onClick={submit}
-				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100"
+				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100"
 			>
 				Confirm
 			</button>

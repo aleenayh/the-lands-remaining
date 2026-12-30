@@ -72,7 +72,7 @@ export function KeeperSummary() {
 						{characters.map((character) => (
 							<div
 								key={character.playerId}
-								className="border-2 border-theme-border-accent bg-theme-bg-primary rounded-lg p-4 relative"
+								className="border-2 border-theme-border-accent bg-theme-bg-primary  p-4 relative"
 							>
 								<div className="absolute top-2 left-2">
 									<DiceIndicator playerId={character.playerId} />

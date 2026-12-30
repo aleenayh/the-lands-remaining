@@ -11,7 +11,7 @@ export function DecorativeBorder({
 }) {
 	return (
 		<div
-			className={`flex-1 h-auto md:min-h-[95%] w-full relative z-0 border-theme-border-accent border-2 p-4 pb-10 md:pb-4 bg-theme-bg-primary/80 flex flex-col gap-2 overflow-y-auto ${className}`}
+			className={`flex-1 h-auto md:min-h-[95%] w-full relative z-0 border-theme-border-accent border-2 p-4 pb-10 md:pb-8 bg-theme-bg-primary/80 flex flex-col gap-2 overflow-y-auto ${className}`}
 		>
 			{children}
 			<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">

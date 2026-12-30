@@ -158,7 +158,7 @@ function CharacterCreationStarter() {
 			<Dialog.Portal>
 				<Dialog.Overlay className="DialogOverlay" />
 				<Dialog.Content className="DialogContentWide">
-					<div className="border-2 border-theme-border-accent rounded-lg p-4 h-full flex flex-col overflow-hidden">
+					<div className="border-2 border-theme-border-accent  p-4 h-full flex flex-col overflow-hidden">
 						{key ? (
 							<>
 								<button

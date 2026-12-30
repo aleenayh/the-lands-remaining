@@ -51,7 +51,7 @@ export function JourneySheet() {
 					/>
 					<button
 						type="submit"
-						className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+						className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					>
 						Add
 					</button>
@@ -116,7 +116,7 @@ function JourneyForm({ journey }: { journey: Journey }) {
 				/>
 				<button
 					type="button"
-					className="w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="w-full md:w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2 opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					onClick={removeJourney}
 				>
 					Remove {journey.name}

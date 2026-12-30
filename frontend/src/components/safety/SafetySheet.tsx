@@ -80,7 +80,7 @@ function LinesAndVeils() {
 				<Dialog.Trigger asChild>
 					<button
 						type="button"
-						className="md:col-span-2 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+						className="md:col-span-2 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					>
 						Adjust or Remove Lines and Veils
 					</button>
@@ -117,7 +117,7 @@ function LinesAndVeils() {
 											/>{" "}
 											<button
 												type="button"
-												className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+												className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 												onClick={() => remove("line", line)}
 											>
 												X
@@ -140,7 +140,7 @@ function LinesAndVeils() {
 											/>{" "}
 											<button
 												type="button"
-												className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+												className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 												onClick={() => remove("veil", veil)}
 											>
 												X
@@ -207,7 +207,7 @@ function EditLineOrVeilForm({
 			/>
 			<button
 				type="submit"
-				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-70 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-70 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 			>
 				✓
 			</button>
@@ -285,7 +285,7 @@ function AddLineOrVeilForm() {
 			</div>
 			<button
 				type="submit"
-				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 			>
 				Add
 			</button>
@@ -301,21 +301,21 @@ function ExplainerSections() {
 		<div className="w-full flex flex-col md:grid md:grid-cols-3 gap-2">
 			<button
 				type="button"
-				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 				onClick={() => setView("open-door")}
 			>
 				Open Door Policy
 			</button>
 			<button
 				type="button"
-				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 				onClick={() => setView("x-card")}
 			>
 				X-Card
 			</button>
 			<button
 				type="button"
-				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+				className="w-full bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 				onClick={() => setView("lines-veils")}
 			>
 				Lines and Veils

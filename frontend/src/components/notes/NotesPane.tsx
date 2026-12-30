@@ -30,14 +30,14 @@ export function NotesPane() {
 					These personal notes are not shared with other players.
 				</p>
 				<textarea
-					className=" bg-theme-bg-primary text-theme-text-primary border-2 border-theme-border-accent rounded-lg p-2 w-full h-full"
+					className=" bg-theme-bg-primary text-theme-text-primary border-2 border-theme-border-accent  p-2 w-full h-full"
 					defaultValue={notes}
 					onBlur={(e) => setNotes(e.target.value)}
 				/>
 				<button
 					type="button"
 					onClick={saveLocal}
-					className="bg-theme-bg-accent text-theme-text-accent border-2 border-theme-border-accent rounded-lg p-2 w-full hover:bg-theme-bg-accent/80 hover:text-theme-text-accent/80 transition-colors"
+					className="bg-theme-bg-accent text-theme-text-accent border-2 border-theme-border-accent  p-2 w-full hover:bg-theme-bg-accent/80 hover:text-theme-text-accent/80 transition-colors"
 				>
 					{buttonText}
 				</button>

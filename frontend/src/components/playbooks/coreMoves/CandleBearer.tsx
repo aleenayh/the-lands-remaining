@@ -275,8 +275,15 @@ function CandleCreateForm({
 						{aspects.map((aspect, index) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: order unimportant
 							<div key={`aspect-${index}`}>
-								<input id={`aspect-${index}`} type="radio" value={aspect} {...register("aspect")} />
-								<label className="cursor-pointer" htmlFor={`aspect-${index}`}>{aspect}</label>
+								<input
+									id={`aspect-${index}`}
+									type="radio"
+									value={aspect}
+									{...register("aspect")}
+								/>
+								<label className="cursor-pointer" htmlFor={`aspect-${index}`}>
+									{aspect}
+								</label>
 							</div>
 						))}
 						<h3 className="text-center font-bold text-theme-text-accent">
@@ -286,8 +293,15 @@ function CandleCreateForm({
 							(on a roll of 9 or lower)
 						</p>
 						<ul className="list-disc list-inside ml-4">
-							<input id="complication-none" type="radio" value="no-complication" {...register("complication")} />
-							<label className="cursor-pointer" htmlFor="complication-none">None</label>
+							<input
+								id="complication-none"
+								type="radio"
+								value="no-complication"
+								{...register("complication")}
+							/>
+							<label className="cursor-pointer" htmlFor="complication-none">
+								None
+							</label>
 							{complications
 								.filter((complication) => complication !== "")
 								.map((complication, index) => (
@@ -303,7 +317,10 @@ function CandleCreateForm({
 											value={complication}
 											{...register("complication")}
 										/>
-										<label className="cursor-pointer" htmlFor={`complication-${index}`}>
+										<label
+											className="cursor-pointer"
+											htmlFor={`complication-${index}`}
+										>
 											{complication}
 										</label>
 									</div>
@@ -419,7 +436,7 @@ function Candle({ character, index }: { character: Character; index: number }) {
 					{candle.checks >= 3 && (
 						<button
 							type="button"
-							className="ml-4 bg-theme-bg-secondary text-xs hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary rounded-lg px-2"
+							className="ml-4 bg-theme-bg-secondary text-xs hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary  px-2"
 							onClick={() => removeCandle()}
 						>
 							REMOVE

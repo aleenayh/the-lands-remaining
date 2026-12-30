@@ -60,7 +60,7 @@ function Supplicants() {
 							{role === PlayerRole.KEEPER && (
 								<button
 									type="button"
-									className="bg-theme-bg-primary text-xs text-theme-text-primary p-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+									className="bg-theme-bg-primary text-xs text-theme-text-primary p-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									onClick={() => removeSupplicant(key)}
 								>
 									Remove
@@ -80,7 +80,7 @@ function Supplicants() {
 					<Dialog.Trigger asChild>
 						<button
 							type="button"
-							className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1 rounded-lg text-sm text-theme-text-secondary hover:text-theme-text-primary"
+							className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1  text-sm text-theme-text-secondary hover:text-theme-text-primary"
 						>
 							Add Supplicant
 						</button>
@@ -138,7 +138,7 @@ function AddSupplicantForm({ onClose }: { onClose: () => void }) {
 				placeholder="Supplicant Name"
 				id={`supplicant-${id}`}
 				{...register("supplicant")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+				className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 			/>
 			<label htmlFor={`description-${id}`}>
 				Impact of consulting this Supplicant
@@ -151,7 +151,7 @@ function AddSupplicantForm({ onClose }: { onClose: () => void }) {
 			/>
 			<button
 				type="submit"
-				className="bg-theme-bg-primary text-theme-text-primary px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accenthover:text-theme-text-accent"
+				className="bg-theme-bg-primary text-theme-text-primary px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accenthover:text-theme-text-accent"
 			>
 				Add Supplicant
 			</button>
@@ -286,7 +286,7 @@ function Anchoress({
 				<div className="flex flex-col gap-2 justify-center items-center">
 					<button
 						type="button"
-						className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+						className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 						onClick={() => changeAnchoressState("prayer")}
 					>
 						Pray with {anchoress.name}
@@ -309,7 +309,7 @@ function Anchoress({
 					<div className="flex flex-col gap-2 justify-center items-center">
 						<button
 							type="button"
-							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 							onClick={() => changeAnchoressState("quest")}
 						>
 							Conclude Prayer
@@ -340,7 +340,7 @@ function Anchoress({
 					<div className="flex flex-col gap-2 justify-center items-center">
 						<button
 							type="button"
-							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 							onClick={() => changeAnchoressState("fires")}
 						>
 							Conclude Quest

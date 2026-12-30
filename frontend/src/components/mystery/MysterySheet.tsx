@@ -31,7 +31,7 @@ export function MysterySheet() {
 							<button
 								type="button"
 								key={mystery.title}
-								className={`rounded-lg py-0 px-2 border transition-colors ${displayedMystery === mystery.title ? "bg-theme-bg-accent text-theme-text-accent border-theme-border-accent hover:bg-theme-bg-secondary" : "bg-theme-bg-primary text-theme-text-primary border-theme-border hover:bg-theme-bg-accent hover:text-theme-text-accent hover:border-theme-border-accent"}`}
+								className={` py-0 px-2 border transition-colors ${displayedMystery === mystery.title ? "bg-theme-bg-accent text-theme-text-accent border-theme-border-accent hover:bg-theme-bg-secondary" : "bg-theme-bg-primary text-theme-text-primary border-theme-border hover:bg-theme-bg-accent hover:text-theme-text-accent hover:border-theme-border-accent"}`}
 								onClick={() => setDisplayedMystery(mystery.title)}
 							>
 								<span className="text-sm whitespace-nowrap">
@@ -39,18 +39,6 @@ export function MysterySheet() {
 								</span>
 							</button>
 						))}
-					{(gameState.dominion || role === PlayerRole.KEEPER) && (
-						<button
-							type="button"
-							key="lordMystery"
-							className={`block md:hidden rounded-lg py-0 px-2 border transition-colors ${displayedMystery === "lordMystery" ? "bg-theme-bg-accent text-theme-text-accent border-theme-border-accent hover:bg-theme-bg-secondary" : "bg-theme-bg-primary text-theme-text-primary border-theme-border hover:bg-theme-bg-accent hover:text-theme-text-accent hover:border-theme-border-accent"}`}
-							onClick={() => setDisplayedMystery("lordMystery")}
-						>
-							<span className="text-sm whitespace-nowrap">
-								The Lord Question
-							</span>
-						</button>
-					)}
 				</div>
 
 				{/* mystery content */}
@@ -78,7 +66,6 @@ export function MysterySheet() {
 						) : (
 							<div>No active mysteries</div>
 						)}
-						{displayedMystery === "lordMystery" && <InteriorDominion />}
 					</div>
 				</AnimatePresence>
 

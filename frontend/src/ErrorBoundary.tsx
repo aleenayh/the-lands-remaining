@@ -35,7 +35,7 @@ class ErrorBoundary extends Component<Props, State> {
 					<button
 						type="button"
 						onClick={() => window.location.reload()}
-						className="bg-theme-bg-accent border-2 border-theme-border-accent hover:bg-theme-bg-accent transition-colors flex justify-center items-center rounded-lg p-2 gap-2"
+						className="bg-theme-bg-accent border-2 border-theme-border-accent hover:bg-theme-bg-accent transition-colors flex justify-center items-center  p-2 gap-2"
 					>
 						Reload
 					</button>
