@@ -312,6 +312,7 @@ export const characterSchema = z.object({
 		.optional()
 		.catch([]),
 	customTextFields: customTextFieldsSchema.optional().catch({}),
+	outstandingNarrations: z.array(z.string()).optional(),
 });
 
 export type Character = z.infer<typeof characterSchema>;

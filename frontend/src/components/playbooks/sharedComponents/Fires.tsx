@@ -24,25 +24,50 @@ export function Fires({ character }: { character: Character }) {
 			player.character?.fireToCome["The Kindling Gate"] === true,
 	);
 
-	const onToggleOldFire = useCallback(
-		(checked: boolean, index: number) => {
-			const newOldFire = { ...character.oldFire, [String(index)]: checked };
-			updateGameState({
-				players: gameState.players.map((player) =>
-					player.id === character.playerId && player.character
-						? {
-								...player,
-								character: {
-									...player.character,
-									oldFire: newOldFire,
-								},
-							}
-						: player,
-				),
-			});
-		},
-		[updateGameState, gameState.players, character],
-	);
+	const { fireToCome, oldFire } =
+		character.playbook === playbookKeys.custom
+			? {
+					fireToCome: customFieldOrFallback(character, "fireToComeDefinitions")
+						.value as Record<fireToComeKey, string>,
+					oldFire: customFieldOrFallback(character, "oldFireDefinitions")
+						.value as string[],
+				}
+			: playbookBases[character.playbook as playbookKey];
+	const markedOldFire = character.oldFire;
+
+	const otherFiresAvailable =
+		calcAnchoressFires(gameState.tower.anchoresses) && editable;
+
+	const shrineFires = character.shrineFires;
+
+	const onToggleOldFire = (checked: boolean, index: number) => {
+		const newOldFire = { ...character.oldFire, [String(index)]: checked };
+		const fireText = oldFire[index];
+		const outstandingNarrations = checked
+			? [
+					...(character.outstandingNarrations
+						? character.outstandingNarrations
+						: []),
+					fireText,
+				]
+			: (character.outstandingNarrations ?? []).filter(
+					(item) => item !== fireText,
+				);
+		updateGameState({
+			players: gameState.players.map((player) =>
+				player.id === character.playerId && player.character
+					? {
+							...player,
+							character: {
+								...player.character,
+								outstandingNarrations,
+								oldFire: newOldFire,
+							},
+						}
+					: player,
+			),
+		});
+	};
 
 	const onToggleFireToCome = useCallback(
 		(checked: boolean, key: fireToComeKey) => {
@@ -63,21 +88,6 @@ export function Fires({ character }: { character: Character }) {
 		[updateGameState, gameState.players, character],
 	);
 
-	const { fireToCome, oldFire } =
-		character.playbook === playbookKeys.custom
-			? {
-					fireToCome: customFieldOrFallback(character, "fireToComeDefinitions")
-						.value as Record<fireToComeKey, string>,
-					oldFire: customFieldOrFallback(character, "oldFireDefinitions")
-						.value as string[],
-				}
-			: playbookBases[character.playbook as playbookKey];
-	const markedOldFire = character.oldFire;
-
-	const otherFiresAvailable =
-		calcAnchoressFires(gameState.tower.anchoresses) && editable;
-
-	const shrineFires = character.shrineFires;
 	const onToggleShrineFire = (text: string, checked: boolean) => {
 		updateGameState({
 			players: gameState.players.map((player) =>
@@ -86,6 +96,12 @@ export function Fires({ character }: { character: Character }) {
 							...player,
 							character: {
 								...character,
+								outstandingNarrations: [
+									...(character.outstandingNarrations
+										? character.outstandingNarrations
+										: []),
+									text,
+								],
 								shrineFires: [
 									...(character.shrineFires ?? []).map((fire) =>
 										fire.text === text ? { ...fire, marked: checked } : fire,
@@ -121,7 +137,10 @@ export function Fires({ character }: { character: Character }) {
 									disabled={!editable}
 									onChange={(e) => onToggleOldFire(e.target.checked, i)}
 								/>
-								<label className={`text-xs ${editable ? "cursor-pointer" : ""}`} htmlFor={`old-fire-${i}`}>
+								<label
+									className={`text-xs ${editable ? "cursor-pointer" : ""}`}
+									htmlFor={`old-fire-${i}`}
+								>
 									{editable && (
 										<span
 											className={`${markedOldFire[i] ? "text-theme-text-muted line-through" : ""}`}
@@ -163,7 +182,10 @@ export function Fires({ character }: { character: Character }) {
 									onToggleFireToCome(e.target.checked, key as fireToComeKey)
 								}
 							/>
-							<label className={`text-xs ${editable ? "cursor-pointer" : ""}`} htmlFor={`fire-fire-${fire}`}>
+							<label
+								className={`text-xs ${editable ? "cursor-pointer" : ""}`}
+								htmlFor={`fire-fire-${fire}`}
+							>
 								<strong
 									className={`${marked || disabled ? "text-theme-text-muted line-through" : ""}`}
 								>

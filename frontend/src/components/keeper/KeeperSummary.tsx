@@ -1,4 +1,4 @@
-import { type ChangeEvent, useId, useState } from "react";
+import { type ChangeEvent, ChangeEventHandler, useId, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { Cinders } from "../playbooks/sharedComponents/Cinders";
 import { Conditions } from "../playbooks/sharedComponents/Conditions";
@@ -29,7 +29,7 @@ export function KeeperSummary() {
 				<fieldset className="border border-theme-border w-full flex gap-6 justify-center items-center">
 					<legend className="px-2">View</legend>
 
-					{/* <div>
+					<div>
 						<input
 							type="radio"
 							id={`start+${id}`}
@@ -39,7 +39,7 @@ export function KeeperSummary() {
 							checked={view === "start"}
 						/>
 						<label htmlFor="start">Start of Session</label>
-					</div> */}
+					</div>
 
 					<div>
 						<input
@@ -65,7 +65,10 @@ export function KeeperSummary() {
 						<label htmlFor="questions">End of Session Questions</label>
 					</div>
 				</fieldset>
-				{characters.length > 0 ? (
+
+				{view === "start" ? (
+					<StartOfSession />
+				) : (
 					<div className="flex-1 grid grid-cols-2 gap-2">
 						{characters.map((character) => (
 							<div
@@ -99,10 +102,6 @@ export function KeeperSummary() {
 							</div>
 						))}
 					</div>
-				) : (
-					<div className="h-full flex md:hidden justify-center items-center py-10">
-						<CopyInvite />
-					</div>
 				)}
 			</div>
 		</DecorativeBorder>
@@ -113,48 +112,151 @@ function Divider() {
 	return <div className="bg-theme-border h-px w-full my-1 " />;
 }
 
-//TODO
-// function StartOfSession() {
-// 	const { gameState } = useGame();
-// 	const mysteries = gameState.mysteries;
+type Narration = {
+	playerName: string;
+	id: string;
+	narrations: string[];
+};
 
-// 	const outstandingFireNarrations = false; //TODO
-// 	const startSessionMoves = []; //TODO
+function StartOfSession() {
+	const { gameState, updateGameState } = useGame();
+	const mysteries = gameState.mysteries;
+	let markedNarrations: Narration[] = [];
 
-// 	return (
-// 		<div className="w-full flex flex-col gap-2 justify-start items-start text-left">
-// 			<ol className="list-inside mx-2 px-2">
-// 				<li>
-// 					{outstandingFireNarrations
-// 						? "TODO: OLD FIRE PROMPTS"
-// 						: "There are no Fire prompts to resolve."}
-// 				</li>
-// 				<li>
-// 					{mysteries.length > 0 ? (
-// 						<p className="inline ">
-// 							Review active mysteries:{" "}
-// 							{mysteries.map((m) => m.title).join("; ")}
-// 						</p>
-// 					) : (
-// 						<p>There are no active Mysteries to review.</p>
-// 					)}
-// 				</li>
-// 				<li>
-// 					Review each player's Conditions and ask if there are any particular
-// 					moves or moments they’d like to see in play this session.
-// 				</li>
-// 				<li>Players may mark new End of Session questions.</li>
-// 				<li>
-// 					{startSessionMoves.length > 0
-// 						? "TODO: start of session moves"
-// 						: "There are no moves that trigger at start of session."}
-// 				</li>
-// 				<li>
-// 					{mysteries.length >= 3
-// 						? "There are at least three active Mysteries."
-// 						: "Introduce a new Mystery."}
-// 				</li>
-// 			</ol>
-// 		</div>
-// 	);
-// }
+	const outstandingFireNarrations: Narration[] = [];
+	for (const player of gameState.players) {
+		if (player.character?.outstandingNarrations) {
+			outstandingFireNarrations.push({
+				playerName: player.character.name,
+				id: player.id,
+				narrations: player.character.outstandingNarrations,
+			});
+		}
+	}
+	//TODO revisit if other start of session moves added
+	const startSessionMoves = gameState.players.find(
+		(p) => p.character?.playbook === "howling-troubadour",
+	)
+		? ["In Service of the Wolf King"]
+		: [];
+
+	const toggleNarration = (
+		e: ChangeEvent<HTMLInputElement>,
+		narration: Narration,
+		text: string,
+	) => {
+		const playerItem = markedNarrations.find((nar) => nar.id === narration.id);
+
+		if (e.target.checked) {
+			if (playerItem) {
+				markedNarrations = markedNarrations.map((nar) =>
+					nar.id === narration.id
+						? { ...nar, narrations: [...nar.narrations, text] }
+						: nar,
+				);
+			} else {
+				markedNarrations.push({
+					id: narration.id,
+					playerName: narration.playerName,
+					narrations: [text],
+				});
+			}
+		} else {
+			markedNarrations = markedNarrations.map((nar) =>
+				nar.id === narration.id
+					? {
+							...nar,
+							narrations: [...nar.narrations.filter((item) => item !== text)],
+						}
+					: nar,
+			);
+		}
+	};
+
+	const clearOutstandingNarrations = () => {
+		let revisedPlayers = gameState.players;
+		for (const narration of markedNarrations) {
+			const outstandingNarrations: string[] | undefined = gameState.players
+				.find((p) => p.id === narration.id)
+				?.character?.outstandingNarrations?.filter(
+					(item) => !narration.narrations.includes(item),
+				);
+
+			revisedPlayers = revisedPlayers.map((player) =>
+				player.id === narration.id && player.character
+					? {
+							...player,
+							character: {
+								...player.character,
+								outstandingNarrations,
+							},
+						}
+					: player,
+			);
+		}
+		updateGameState({
+			...gameState,
+			players: revisedPlayers,
+		});
+	};
+
+	return (
+		<div className="w-full flex flex-col gap-2 justify-start items-start text-left">
+			<ol className="list-inside mx-2 px-2">
+				<li>
+					{outstandingFireNarrations
+						? "Narrate prompts from stoking the fire:"
+						: "There are no Fire prompts to resolve."}
+					<ul className="pl-4 list-none">
+						{outstandingFireNarrations.map((item) => (
+							<li key={item.id}>
+								<div className="font-bold underline">{item.playerName}</div>
+								{item.narrations.map((n) => (
+									<div key={`narration-prompt-${n}`} className="ml-2">
+										<input
+											type="checkbox"
+											onChange={(e) => toggleNarration(e, item, n)}
+										/>
+										{n}
+									</div>
+								))}
+							</li>
+						))}
+					</ul>
+				</li>
+				<li>
+					{mysteries.length > 0 ? (
+						<p className="inline ">
+							Review active mysteries:{" "}
+							{mysteries.map((m) => m.title).join("; ")}
+						</p>
+					) : (
+						<p>There are no active Mysteries to review.</p>
+					)}
+				</li>
+				<li>
+					Review each player's Conditions and ask if there are any particular
+					moves or moments they’d like to see in play this session.
+				</li>
+				<li>Players may mark new End of Session questions.</li>
+				<li>
+					{startSessionMoves.length > 0
+						? `Address moves that trigger at start of session: ${startSessionMoves.join(", ")}`
+						: "There are no moves that trigger at start of session."}
+				</li>
+				<li>
+					{mysteries.length >= 3
+						? "There are at least three active Mysteries."
+						: "Introduce a new Mystery, until there are at least three active Mysteries."}
+				</li>
+			</ol>
+			<button
+				type="button"
+				className="w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent border border-theme-border text-center p-2 hover:bg-theme-bg-secondary hover:text-theme-text-accent leading-2 flex flex-col overflow-clip"
+				onClick={clearOutstandingNarrations}
+			>
+				Clear Marked Narrations
+			</button>
+		</div>
+	);
+}
