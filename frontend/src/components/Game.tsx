@@ -1,5 +1,6 @@
 import { useGame } from "../context/GameContext";
 import { PlayerRole } from "../context/types";
+import { ReactComponent as Logo } from "./assets/tlr-logo.svg";
 import { ContentPane } from "./ContentPane";
 import { MobileView } from "./Drawers";
 import { KeeperPill } from "./keeper/KeeperPill";
@@ -23,15 +24,11 @@ function HeaderRow() {
 
 	return (
 		<h1 className="text-2xl font-bold text-center text-theme-text-accent shrink-0 flex flex-col justify-evenly md:flex-row">
-			<div className="w-0 h-0 md:w-1/3" />
-			<span className="w-full md:w-2/3 text-md text-theme-text-primary flex justify-center">
+			<span className="flex-1 w-full text-md text-theme-text-primary flex justify-center items-baseline gap-2">
+				<Logo className="hidden md:block h-10 w-auto" />
 				Character Keeper
 			</span>
-			{user.role === PlayerRole.KEEPER ? (
-				<KeeperPill />
-			) : (
-				<div className="w-0 h-0 md:w-1/3" />
-			)}
+			{user.role === PlayerRole.KEEPER && <KeeperPill />}
 		</h1>
 	);
 }

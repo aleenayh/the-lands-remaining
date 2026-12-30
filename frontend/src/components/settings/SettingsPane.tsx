@@ -1,7 +1,6 @@
 import { Switch, Tooltip } from "radix-ui";
 import { useId } from "react";
 import { usePreferences } from "../../context/PreferencesContext";
-import { ReactComponent as Logo } from "../assets/tlr-logo.svg";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { ThinDivider } from "../shared/Divider";
 import { StyledTooltip } from "../shared/Tooltip";
@@ -11,7 +10,6 @@ export function SettingsPane() {
 	return (
 		<DecorativeBorder>
 			<div className="sticky flex flex-col justify-start items-center pointer-events-none">
-				<Logo className="w-1/4 h-auto mx-auto mb-4" />
 				<h1 className="text-2xl font-bold text-theme-text-accent">Settings</h1>
 			</div>
 			<div className="flex flex-col gap-4 justify-between h-full overflow-y-scroll">

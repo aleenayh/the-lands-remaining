@@ -49,8 +49,8 @@ export function PlaybookExpanded({ id }: { id: string }) {
 		if (!character) return [];
 		return tabsConfig(character);
 	}, [character]);
-	const [activeTab, setActiveTab] = useState<keyof typeof tabs>(
-		tabs[1].label as keyof typeof tabs,
+	const [activeTab, setActiveTab] = useState<keyof typeof tabs | null>(
+		!character ? null : (tabs[1].label as keyof typeof tabs),
 	);
 	if (!character) return null;
 
