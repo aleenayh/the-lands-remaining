@@ -95,7 +95,7 @@ function JourneyForm({ journey }: { journey: Journey }) {
 					<button
 						type="button"
 						key={`${journey.name}-check-${index}`}
-						className={`w-8 h-8 ${journey.checks[index] === 1 ? "text-theme-text-accent" : "text-theme-text-muted"}`}
+						className={`w-8 h-8 ${journey.checks[index] === 1 ? "text-theme-text-accent" : "text-theme-text-muted/50"}`}
 						onClick={() => {
 							toggleCheck(index);
 						}}

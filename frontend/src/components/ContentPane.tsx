@@ -111,7 +111,7 @@ function ControlPaneTab({
 		<button
 			key={tab.title}
 			type="button"
-			className={`w-fit border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex gap-2 items-center justify-center group ${active ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
+			className={`w-fit border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex items-center justify-center group ${active ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
 			onClick={onClick}
 		>
 			<span className="shrink-0 h-full w-6">{tab.icon}</span>
@@ -137,17 +137,17 @@ function TextOnHover({ text, expanded }: { text: string; expanded: boolean }) {
 									${
 										expanded
 											? `
-															ml-1
+															mx-2
 															max-w-56
 															opacity-100
 															text-theme-text-primary
 													`
 											: `
-															ml-0
+															mx-0
 															max-w-0
 															opacity-0
 
-															group-hover:ml-1
+															group-hover:mx-2
 															group-hover:max-w-48
 															group-hover:opacity-80
 

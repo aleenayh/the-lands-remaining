@@ -9,6 +9,7 @@ export function NotesPane() {
 	const [notes, setNotes] = useState(localNotes || "");
 	const [buttonText, setButtonText] = useState("Save");
 
+	//TODO save in state
 	const saveLocal = () => {
 		setButtonText("Saving...");
 		localStorage.setItem(`TLR_notes_${gameHash}`, notes);

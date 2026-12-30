@@ -1,4 +1,5 @@
-import { type ReactElement, useMemo, useState } from "react";
+import { Dialog } from "radix-ui";
+import { type ReactElement, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 import { KeeperSummary } from "../keeper/KeeperSummary";
@@ -81,7 +82,6 @@ export function CharacterOverview() {
 					);
 				})}
 			</div>
-			{/* TODO figure out why input checkboxes aren't showing clicked in the expanded playbook */}
 			{activeTab.content}
 		</div>
 	);
@@ -102,10 +102,10 @@ function truncateText({
 	}
 }
 
-//TODO put this in a popup flow
 function CharacterCreationStarter() {
 	const { gameState, updateGameState, user } = useGame();
 	const [key, setKey] = useState<playbookKey | null>(null);
+	const [open, setOpen] = useState(true);
 	const activeEmbers = gameState.players
 		.filter((player) => player.character !== null)
 		.map((player) => {
@@ -128,60 +128,70 @@ function CharacterCreationStarter() {
 	};
 
 	return (
-		<div className="border-2 border-theme-border-accent rounded-lg p-4 h-full flex flex-col overflow-hidden">
-			{key ? (
-				<>
-					<button
-						type="button"
-						onClick={() => setKey(null)}
-						className="self-start text-sm text-theme-text-muted hover:text-theme-text-primary mb-2 shrink-0"
-					>
-						← Back to Embers
-					</button>
-					<div className="flex-1 overflow-y-auto min-h-0">
-						{key === playbookKeys.custom ? (
-							<CustomCreateForm />
-						) : (
-							<CharacterCreateForm playbookKey={key} />
-						)}
-					</div>
-				</>
-			) : (
-				<div className="flex flex-col gap-4 h-full">
-					<h1 className="text-2xl font-bold text-center text-theme-text-accent shrink-0">
-						Choose an Ember
-					</h1>
-					{floatKeeperToTop && (
-						<GlassyButton key="keeper" onClick={setRoleToKeeper}>
-							Play as Keeper (No Character)
-						</GlassyButton>
-					)}
-					<div className="flex flex-col md:grid md:grid-cols-2 gap-2 overflow-y-auto">
-						{Object.values(playbookKeys).map((playbookKey) => {
-							const base = playbookBases[playbookKey];
-							const activeEmber = activeEmbers.find(
-								(ember) => ember.playbook === playbookKey,
-							);
-							return (
-								<GlassyButton
-									key={playbookKey}
-									onClick={() => setKey(playbookKey)}
+		<Dialog.Root open={open} onOpenChange={setOpen}>
+			<Dialog.Portal>
+				<Dialog.Overlay className="DialogOverlay" />
+				<Dialog.Content className="DialogContentWide">
+					<div className="border-2 border-theme-border-accent rounded-lg p-4 h-full flex flex-col overflow-hidden">
+						{key ? (
+							<>
+								<button
+									type="button"
+									onClick={() => setKey(null)}
+									className="self-start text-sm text-theme-text-muted hover:text-theme-text-primary mb-2 shrink-0"
 								>
-									{base.title}{" "}
-									<span className="text-sm text-theme-text-muted italic hover:text-theme-text-accent">
-										{activeEmber ? `(Played by ${activeEmber.name})` : ""}
-									</span>
-								</GlassyButton>
-							);
-						})}
-						{!floatKeeperToTop && (
-							<GlassyButton key="keeper" onClick={() => setRoleToKeeper()}>
-								Play as Keeper (No Character)
-							</GlassyButton>
+									← Back to Embers
+								</button>
+								<div className="flex-1 overflow-y-auto min-h-0">
+									{key === playbookKeys.custom ? (
+										<CustomCreateForm />
+									) : (
+										<CharacterCreateForm playbookKey={key} />
+									)}
+								</div>
+							</>
+						) : (
+							<div className="flex flex-col gap-4 h-full">
+								<Dialog.Title className="text-2xl font-bold text-center text-theme-text-accent shrink-0">
+									Choose an Ember
+								</Dialog.Title>
+								{floatKeeperToTop && (
+									<GlassyButton key="keeper" onClick={setRoleToKeeper}>
+										Play as Keeper (No Character)
+									</GlassyButton>
+								)}
+								<div className="flex flex-col md:grid md:grid-cols-2 gap-2 overflow-y-auto">
+									{Object.values(playbookKeys).map((playbookKey) => {
+										const base = playbookBases[playbookKey];
+										const activeEmber = activeEmbers.find(
+											(ember) => ember.playbook === playbookKey,
+										);
+										return (
+											<GlassyButton
+												key={playbookKey}
+												onClick={() => setKey(playbookKey)}
+											>
+												{base.title}{" "}
+												<span className="text-sm text-theme-text-muted italic hover:text-theme-text-accent">
+													{activeEmber ? `(Played by ${activeEmber.name})` : ""}
+												</span>
+											</GlassyButton>
+										);
+									})}
+									{!floatKeeperToTop && (
+										<GlassyButton
+											key="keeper"
+											onClick={() => setRoleToKeeper()}
+										>
+											Play as Keeper (No Character)
+										</GlassyButton>
+									)}
+								</div>
+							</div>
 						)}
 					</div>
-				</div>
-			)}
-		</div>
+				</Dialog.Content>
+			</Dialog.Portal>
+		</Dialog.Root>
 	);
 }

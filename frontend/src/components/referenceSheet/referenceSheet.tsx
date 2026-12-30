@@ -4,6 +4,7 @@ import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { Divider } from "../shared/Divider";
 import { ControlledSection } from "../shared/Section";
 
+//TODO improve the layout here
 export function ReferenceSheet() {
 	const [lightCollapsed, setLightCollapsed] = useState(false);
 	const [darkCollapsed, setDarkCollapsed] = useState(false);

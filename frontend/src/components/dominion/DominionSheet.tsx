@@ -39,8 +39,7 @@ export function InteriorDominion() {
 		: { title: "Dominion", intro: [], layers: [] };
 	return (
 		<div className="flex flex-col justify-start items-start h-full w-full">
-			{" "}
-			<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
+			<h1 className="w-full text-2xl font-bold text-center text-theme-text-accent mb-10">
 				{title}
 			</h1>
 			<div className="h-full overflow-y-auto">
