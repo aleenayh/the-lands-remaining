@@ -1,4 +1,5 @@
-import { type ReactElement, useState } from "react";
+import { useButtonSounds } from "button-sounds/react";
+import { type ReactElement, useRef, useState } from "react";
 import { ReactComponent as CrownIcon } from "./dominion/crown.svg";
 import { DominionSheet } from "./dominion/DominionSheet";
 import { ReactComponent as FootprintsIcon } from "./journeys/footprints.svg";
@@ -107,9 +108,13 @@ function ControlPaneTab({
 	active: boolean;
 	onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }) {
+	const buttonRef = useRef(null);
+	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+
 	return (
 		<button
 			key={tab.title}
+			ref={buttonRef}
 			type="button"
 			className={`w-fit border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex items-center justify-center group ${active ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
 			onClick={onClick}

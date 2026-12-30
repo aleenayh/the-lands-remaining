@@ -1,4 +1,5 @@
-import { type ReactElement, useState } from "react";
+import { useButtonSounds } from "button-sounds/react";
+import { type ReactElement, useRef, useState } from "react";
 import { useGame } from "../context/GameContext";
 import { ReactComponent as Logo } from "./assets/tlr-logo.svg";
 import { ReactComponent as CrownIcon } from "./dominion/crown.svg";
@@ -94,6 +95,7 @@ const tabFactory = (character?: Character | null): Tab[] => {
 	];
 };
 
+//TODO TODO TODO TODO TODO TODO
 export function MobileView() {
 	const {
 		gameState,
@@ -125,5 +127,27 @@ export function MobileView() {
 				))}
 			</div>
 		</div>
+	);
+}
+
+function NavButton({
+	tab,
+	setActiveContent,
+}: {
+	tab: Tab;
+	setActiveContent: (title: string) => void;
+}) {
+	const buttonRef = useRef(null);
+	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+	return (
+		<button
+			ref={buttonRef}
+			type="button"
+			className={`mobileNavButton ${tab.title === "home" ? "flex-1 scale-125 z-15 bg-theme-bg-accent" : "scale-100 z-10"}`}
+			onClick={() => setActiveContent(tab.title)}
+			key={tab.title}
+		>
+			{tab.icon}
+		</button>
 	);
 }

@@ -1,5 +1,6 @@
+import { useButtonSounds } from "button-sounds/react";
 import { Dialog } from "radix-ui";
-import { type ReactElement, useEffect, useMemo, useState } from "react";
+import { type ReactElement, useMemo, useRef, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 import { KeeperSummary } from "../keeper/KeeperSummary";
@@ -72,24 +73,44 @@ export function CharacterOverview() {
 		<div className="m-0 flex flex-col h-full w-full md:w-1/2 z-5 overflow-hidden gap-0">
 			{showCreate && <CharacterCreationStarter />}
 			<div className="grid grid-cols-5">
-				{tabs.map((tab) => {
-					return (
-						<button
-							type="button"
-							key={`navbutton-${tab.title}`}
-							onClick={() => setActiveTab(tab)}
-							className={`border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex gap-2 items-center justify-center" ${tab.title === activeTab.title ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
-						>
-							<div className="h-full w-6 p-0">{tab.icon}</div>{" "}
-							<span className="text-sm whitespace-nowrap">
-								{truncateText({ text: tab.title })}
-							</span>
-						</button>
-					);
-				})}
+				{tabs.map((tab) => (
+					<NavButton
+						key={`navTab-${tab.title}`}
+						tab={tab}
+						activeTab={activeTab}
+						setActiveTab={setActiveTab}
+					/>
+				))}
 			</div>
 			{activeTab.content}
 		</div>
+	);
+}
+
+function NavButton({
+	tab,
+	activeTab,
+	setActiveTab,
+}: {
+	tab: Tab;
+	activeTab: Tab;
+	setActiveTab: (tab: Tab) => void;
+}) {
+	const buttonRef = useRef(null);
+	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+	return (
+		<button
+			type="button"
+			ref={buttonRef}
+			key={`navbutton-${tab.title}`}
+			onClick={() => setActiveTab(tab)}
+			className={`border border-b-0 rounded-lg rounded-br-none rounded-bl-none p-1 inline-flex gap-2 items-center justify-center" ${tab.title === activeTab.title ? "bg-theme-bg-secondary text-theme-text-accent border-theme-border-accent" : ""}`}
+		>
+			<div className="h-full w-6 p-0">{tab.icon}</div>{" "}
+			<span className="text-sm whitespace-nowrap">
+				{truncateText({ text: tab.title })}
+			</span>
+		</button>
 	);
 }
 
