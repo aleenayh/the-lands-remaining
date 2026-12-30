@@ -45,9 +45,9 @@ export function CharacterOverview() {
 				title: character.name,
 				icon: getIconFor(character.playbook),
 				content: myChar ? (
-					<PlaybookExpanded character={character} />
+					<PlaybookExpanded id={character.playerId} />
 				) : (
-					<PlaybookPane character={character} />
+					<PlaybookPane id={character.playerId} />
 				),
 			};
 		}),

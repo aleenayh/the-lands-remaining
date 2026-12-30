@@ -1,3 +1,4 @@
+import { useGame } from "../../context/GameContext";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { DiceIndicator } from "../shared/Dice";
 import { Divider } from "../shared/Divider";
@@ -12,9 +13,13 @@ import { Moves } from "./sharedComponents/Moves";
 import { PlayerPill } from "./sharedComponents/PlayerPill";
 import { Questions } from "./sharedComponents/Questions";
 import { Relics } from "./sharedComponents/Relics";
-import type { Character } from "./types";
 
-export function PlaybookPane({ character }: { character: Character }) {
+export function PlaybookPane({ id }: { id: string }) {
+	const { gameState } = useGame();
+	const character = gameState.players.find(
+		(p) => p.id === id && p.character,
+	)?.character;
+	if (!character) return null;
 	return (
 		<DecorativeBorder>
 			<div className="w-full flex flex-col justify-center items-center border-b border-theme-border">

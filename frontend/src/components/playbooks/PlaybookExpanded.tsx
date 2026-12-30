@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useGame } from "../../context/GameContext";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { DiceIndicator } from "../shared/Dice";
 import { Section } from "../shared/Section";
@@ -39,13 +40,19 @@ const tabsConfig = (character: Character) => [
 		component: <AdvancementTab character={character} />,
 	},
 ];
-export function PlaybookExpanded({ character }: { character: Character }) {
+export function PlaybookExpanded({ id }: { id: string }) {
+	const { gameState } = useGame();
+	const character = gameState.players.find(
+		(p) => p.id === id && p.character,
+	)?.character;
 	const tabs = useMemo(() => {
+		if (!character) return [];
 		return tabsConfig(character);
 	}, [character]);
 	const [activeTab, setActiveTab] = useState<keyof typeof tabs>(
 		tabs[1].label as keyof typeof tabs,
 	);
+	if (!character) return null;
 
 	return (
 		<DecorativeBorder>
