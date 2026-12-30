@@ -1,11 +1,10 @@
-import { type ChangeEvent, ChangeEventHandler, useId, useState } from "react";
+import { type ChangeEvent, useId, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { Cinders } from "../playbooks/sharedComponents/Cinders";
 import { Conditions } from "../playbooks/sharedComponents/Conditions";
 import { PlayerPill } from "../playbooks/sharedComponents/PlayerPill";
 import { Questions } from "../playbooks/sharedComponents/Questions";
 import type { Character } from "../playbooks/types";
-import { CopyInvite } from "../settings/GameInfo";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { DiceIndicator } from "../shared/Dice";
 
@@ -36,7 +35,7 @@ export function KeeperSummary() {
 							name="view"
 							value="start"
 							onChange={handleChangeView}
-							checked={view === "start"}
+							defaultChecked={view === "start"}
 						/>
 						<label htmlFor="start">Start of Session</label>
 					</div>
@@ -48,7 +47,7 @@ export function KeeperSummary() {
 							name="view"
 							value="conditions"
 							onChange={handleChangeView}
-							checked={view === "conditions"}
+							defaultChecked={view === "conditions"}
 						/>
 						<label htmlFor="conditions">Conditions & Cinders</label>
 					</div>
@@ -60,7 +59,7 @@ export function KeeperSummary() {
 							name="view"
 							value="questions"
 							onChange={handleChangeView}
-							checked={view === "questions"}
+							defaultChecked={view === "questions"}
 						/>
 						<label htmlFor="questions">End of Session Questions</label>
 					</div>

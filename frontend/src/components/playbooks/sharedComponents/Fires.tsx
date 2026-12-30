@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import { useGame } from "../../../context/GameContext";
 import { anchoresses } from "../../mourningTower/content";
 import type { Anchoress } from "../../mourningTower/types";
@@ -69,24 +68,33 @@ export function Fires({ character }: { character: Character }) {
 		});
 	};
 
-	const onToggleFireToCome = useCallback(
-		(checked: boolean, key: fireToComeKey) => {
-			updateGameState({
-				players: gameState.players.map((player) =>
-					player.id === character.playerId
-						? {
-								...player,
-								character: {
-									...character,
-									fireToCome: { ...character.fireToCome, [key]: checked },
-								},
-							}
-						: player,
-				),
-			});
-		},
-		[updateGameState, gameState.players, character],
-	);
+	const onToggleFireToCome = (checked: boolean, key: fireToComeKey) => {
+		let outstandingNarrations = character.outstandingNarrations ?? [];
+		if (fireToComeHasNarration(character.playbook, key)) {
+			const prompt = fireToCome[key];
+			if (checked) {
+				outstandingNarrations?.push(prompt);
+			} else {
+				outstandingNarrations = outstandingNarrations?.filter(
+					(nar) => nar !== prompt,
+				);
+			}
+		}
+		updateGameState({
+			players: gameState.players.map((player) =>
+				player.id === character.playerId
+					? {
+							...player,
+							character: {
+								...character,
+								fireToCome: { ...character.fireToCome, [key]: checked },
+								outstandingNarrations,
+							},
+						}
+					: player,
+			),
+		});
+	};
 
 	const onToggleShrineFire = (text: string, checked: boolean) => {
 		updateGameState({
@@ -329,4 +337,34 @@ const calcAnchoressFires = (anchoresses: Record<string, Anchoress>) => {
 	}
 	if (Object.keys(availableFires).length === 0) return null;
 	return availableFires;
+};
+
+const fireToComeHasNarration = (
+	playbook: playbookKey,
+	fireKey: fireToComeKey,
+) => {
+	const playbooksWithNarrations = [
+		"crowns-pearl",
+		"hallowed-heart",
+		"howling-troubadour",
+		"nameless",
+	];
+	if (!playbooksWithNarrations.includes(playbook)) return false;
+	if (playbook === "crowns-pearl") {
+		if (fireKey === "The Tinder Arch") return true;
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "hallowed-heart") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "howling-troubadour") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "nameless") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
 };

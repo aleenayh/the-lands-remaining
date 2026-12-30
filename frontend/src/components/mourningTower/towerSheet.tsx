@@ -228,7 +228,27 @@ function Anchoress({
 	const handleFireChange = (index: number) => {
 		const newFires = [...anchoressState.fires];
 		newFires[index] = newFires[index] === 1 ? 0 : 1;
+		let updatedPlayers = gameState.players;
+		if (newFires[index] === 1) {
+			const anchoressPrompt = anchoress.fires[index];
+			updatedPlayers = gameState.players.map((p) =>
+				p.character
+					? {
+							...p,
+							character: {
+								...p.character,
+								outstandingNarrations: [
+									...(p.character.outstandingNarrations ?? []),
+									anchoressPrompt,
+								],
+							},
+						}
+					: p,
+			);
+		}
+
 		updateGameState({
+			players: updatedPlayers,
 			tower: {
 				...gameState.tower,
 				anchoresses: {
