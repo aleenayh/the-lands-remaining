@@ -1,5 +1,5 @@
 import { Dialog } from "radix-ui";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useEffect, useMemo, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 import { KeeperSummary } from "../keeper/KeeperSummary";
@@ -18,6 +18,7 @@ type Tab = {
 	content: ReactElement;
 };
 
+//figure out the error that triggers when you retire an ember while they're the active tab
 export function CharacterOverview() {
 	const {
 		user,
@@ -32,38 +33,43 @@ export function CharacterOverview() {
 	);
 	const showCreate = !myCharacter && user.role !== PlayerRole.KEEPER;
 
-	const tabs: Tab[] = [
-		{
-			title: "Overview",
-			icon: (
-				<img src="/gauntlet-logo.png" alt="Overview" height={24} width={24} />
-			),
-			content: <KeeperSummary />,
-		},
-		...characters.map((character) => {
-			const myChar = character.playerId === user.id;
-			return {
-				title: character.name,
-				icon: getIconFor(character.playbook),
-				content: myChar ? (
-					<PlaybookExpanded id={character.playerId} />
-				) : (
-					<PlaybookPane id={character.playerId} />
+	const tabs: Tab[] = useMemo(() => {
+		return [
+			{
+				title: "Overview",
+				icon: (
+					<img src="/gauntlet-logo.png" alt="Overview" height={24} width={24} />
 				),
-			};
-		}),
-	];
+				content: <KeeperSummary />,
+			},
+			...characters.map((character) => {
+				const myChar = character.playerId === user.id;
+				return {
+					title: character.name,
+					icon: getIconFor(character.playbook),
+					content: myChar ? (
+						<PlaybookExpanded id={character.playerId} />
+					) : (
+						<PlaybookPane id={character.playerId} />
+					),
+				};
+			}),
+		];
+	}, [characters, user.id]);
 
-	const initialTab =
-		user.role === PlayerRole.KEEPER || !myCharacter
-			? "Overview"
-			: myCharacter.name;
-	const [activeTab, setActiveTab] = useState<Tab>(
-		tabs.find((tab) => tab.title === initialTab) ?? tabs[0],
-	);
+	const initialTab = useMemo(() => {
+		const initialTabName =
+			user.role === PlayerRole.KEEPER || !myCharacter
+				? "Overview"
+				: myCharacter.name;
+		return tabs.find((tab) => tab.title === initialTabName) ?? tabs[0];
+	}, [tabs, myCharacter, user.role]);
+	const [activeTab, setActiveTab] = useState<Tab>(initialTab);
+
+	//TODO - figure out how to reset your tab if the tab you're on disappears
 
 	return (
-		<div className="m-0 flex flex-col h-full w-0 md:w-1/2 z-5 overflow-hidden gap-0">
+		<div className="m-0 flex flex-col h-full w-full md:w-1/2 z-5 overflow-hidden gap-0">
 			{showCreate && <CharacterCreationStarter />}
 			<div className="grid grid-cols-5">
 				{tabs.map((tab) => {

@@ -56,13 +56,9 @@ export function BorderedTray({
 				duration: prefersReducedMotion ? 0 : mobileScreenSize ? 0.35 : 0.7,
 				ease: "linear",
 			}}
-			className={`w-full h-full flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-auto border-l-0 p-4 pb-12 relative ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
+			className={`w-full h-full flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-auto p-1 relative ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
 		>
 			{children}
-			<div className="absolute inset-0 h-full w-full pointer-events-none z-5">
-				<BorderIcon className="text-theme-border-accent absolute bottom-0 right-0 w-12 h-12 transform -rotate-90" />
-				<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
-			</div>
 		</motion.div>
 	);
 }
