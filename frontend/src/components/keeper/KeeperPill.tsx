@@ -1,7 +1,7 @@
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 
-export function KeeperPill() {
+export function KeeperPill({ inline = false }: { inline?: boolean }) {
 	const { user, gameState, updateGameState } = useGame();
 	const resetRole = () => {
 		updateGameState({
@@ -15,7 +15,9 @@ export function KeeperPill() {
 	};
 
 	return (
-		<div className="absolute top-4 right-4 align-self-end flex flex-col gap-0.5 text-sm">
+		<div
+			className={`${inline ? "relative" : "absolute top-4 right-4"} align-self-end flex flex-col gap-0.5 text-sm`}
+		>
 			<div className="rounded-lg p-2 bg-theme-bg-secondary border-2 border-theme-border-accent text-sm">
 				You are the Keeper.
 			</div>

@@ -19,7 +19,6 @@ type Tab = {
 	content: ReactElement;
 };
 
-//figure out the error that triggers when you retire an ember while they're the active tab
 export function CharacterOverview() {
 	const {
 		user,
@@ -72,7 +71,7 @@ export function CharacterOverview() {
 	return (
 		<div className="m-0 flex flex-col h-full w-full md:w-1/2 z-5 overflow-hidden gap-0">
 			{showCreate && <CharacterCreationStarter />}
-			<div className="grid grid-cols-5">
+			<div className="grid grid-cols-3 md:grid-cols-5">
 				{tabs.map((tab) => (
 					<NavButton
 						key={`navTab-${tab.title}`}

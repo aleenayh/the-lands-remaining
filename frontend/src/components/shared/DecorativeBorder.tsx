@@ -11,7 +11,7 @@ export function DecorativeBorder({
 }) {
 	return (
 		<div
-			className={`h-[95%] w-full relative z-0 border-theme-border-accent border-2 p-4 bg-theme-bg-primary/80 flex flex-col gap-2 ${className}`}
+			className={`flex-1 h-auto md:min-h-[95%] w-full relative z-0 border-theme-border-accent border-2 p-4 pb-10 md:pb-4 bg-theme-bg-primary/80 flex flex-col gap-2 overflow-y-auto ${className}`}
 		>
 			{children}
 			<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">
@@ -56,7 +56,7 @@ export function BorderedTray({
 				duration: prefersReducedMotion ? 0 : mobileScreenSize ? 0.35 : 0.7,
 				ease: "linear",
 			}}
-			className={`w-full h-full flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-auto p-1 relative ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
+			className={`w-full h-full flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-scroll p-1 relative ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
 		>
 			{children}
 		</motion.div>

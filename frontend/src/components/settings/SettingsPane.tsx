@@ -1,16 +1,25 @@
 import { Switch, Tooltip } from "radix-ui";
 import { useId } from "react";
+import { useGame } from "../../context/GameContext";
 import { usePreferences } from "../../context/PreferencesContext";
+import { PlayerRole } from "../../context/types";
+import { KeeperPill } from "../keeper/KeeperPill";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { ThinDivider } from "../shared/Divider";
 import { StyledTooltip } from "../shared/Tooltip";
 import { GameInfo } from "./GameInfo";
 
 export function SettingsPane() {
+	const {
+		user: { role },
+	} = useGame();
 	return (
 		<DecorativeBorder>
 			<div className="sticky flex flex-col justify-start items-center pointer-events-none">
 				<h1 className="text-2xl font-bold text-theme-text-accent">Settings</h1>
+			</div>
+			<div className="block md:hidden">
+				{role === PlayerRole.KEEPER && <KeeperPill inline />}
 			</div>
 			<div className="flex flex-col gap-4 justify-between h-full overflow-y-scroll">
 				<ThemeSelector />

@@ -23,7 +23,7 @@ function HeaderRow() {
 	const { user } = useGame();
 
 	return (
-		<h1 className="text-2xl font-bold text-center text-theme-text-accent shrink-0 flex flex-col justify-evenly md:flex-row">
+		<h1 className="hidden md:flex text-2xl font-bold text-center text-theme-text-accent shrink-0 flex-col justify-evenly md:flex-row">
 			<span className="flex-1 w-full text-md text-theme-text-primary flex justify-center items-baseline gap-2">
 				<Logo className="hidden md:block h-10 w-auto" />
 				Character Keeper

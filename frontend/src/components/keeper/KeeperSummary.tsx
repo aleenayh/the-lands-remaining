@@ -68,7 +68,7 @@ export function KeeperSummary() {
 				{view === "start" ? (
 					<StartOfSession />
 				) : (
-					<div className="flex-1 grid grid-cols-2 gap-2">
+					<div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
 						{characters.map((character) => (
 							<div
 								key={character.playerId}
@@ -251,7 +251,7 @@ function StartOfSession() {
 			</ol>
 			<button
 				type="button"
-				className="w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent border border-theme-border text-center p-2 hover:bg-theme-bg-secondary hover:text-theme-text-accent leading-2 flex flex-col overflow-clip"
+				className="w-full md:w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent border border-theme-border text-center p-2 hover:bg-theme-bg-secondary hover:text-theme-text-accent leading-2 flex flex-col overflow-clip"
 				onClick={clearOutstandingNarrations}
 			>
 				Clear Marked Narrations
