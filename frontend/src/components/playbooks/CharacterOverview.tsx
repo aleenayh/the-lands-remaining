@@ -2,6 +2,7 @@ import { useButtonSounds } from "button-sounds/react";
 import { Dialog } from "radix-ui";
 import { type ReactElement, useMemo, useRef, useState } from "react";
 import { useGame } from "../../context/GameContext";
+import { usePreferences } from "../../context/PreferencesContext";
 import { PlayerRole } from "../../context/types";
 import { KeeperSummary } from "../keeper/KeeperSummary";
 import { GlassyButton } from "../shared/GlassyButton";
@@ -96,7 +97,10 @@ function NavButton({
 	setActiveTab: (tab: Tab) => void;
 }) {
 	const buttonRef = useRef(null);
-	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+	const { prefersSoundOff } = usePreferences();
+	useButtonSounds(buttonRef, "sd-metallic", {
+		volume: prefersSoundOff ? 0 : 0.25,
+	});
 	return (
 		<button
 			type="button"
