@@ -150,7 +150,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				<input
 					type="text"
 					{...register("title")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
+					className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -162,7 +162,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				</p>
 				<textarea
 					{...register("description")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
+					className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -172,7 +172,7 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				<input
 					type="number"
 					{...register("extraLines")}
-					className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
+					className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 				/>
 
 				<p>
@@ -181,12 +181,29 @@ export function AddRelicForm({ onClose }: { onClose: () => void }) {
 				</p>
 				<div className="flex gap-2 justify-evenly">
 					<div className="flex items-center justify-start">
-						<input id="add-relic-type-relic" type="radio" {...register("type")} value="relic" />
-						<label className="cursor-pointer" htmlFor="add-relic-type-relic">Relic</label>
+						<input
+							id="add-relic-type-relic"
+							type="radio"
+							{...register("type")}
+							value="relic"
+						/>
+						<label className="cursor-pointer" htmlFor="add-relic-type-relic">
+							Relic
+						</label>
 					</div>
 					<div className="flex items-center justify-start">
-						<input id="add-relic-type-equipment" type="radio" {...register("type")} value="equipment" />
-						<label className="cursor-pointer" htmlFor="add-relic-type-equipment">Equipment</label>
+						<input
+							id="add-relic-type-equipment"
+							type="radio"
+							{...register("type")}
+							value="equipment"
+						/>
+						<label
+							className="cursor-pointer"
+							htmlFor="add-relic-type-equipment"
+						>
+							Equipment
+						</label>
 					</div>
 				</div>
 

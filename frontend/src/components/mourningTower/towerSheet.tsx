@@ -1,64 +1,30 @@
-import { AnimatePresence } from "framer-motion";
-import { Dialog, Tooltip } from "radix-ui";
+import { Dialog } from "radix-ui";
 import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { Divider } from "../shared/Divider";
 import { Section } from "../shared/Section";
-import { StyledTooltip } from "../shared/Tooltip";
+import { cleanBlockToSingleString } from "../shared/utils";
 import { Alcove } from "./Alcove";
 import { anchoresses } from "./content";
-import { ReactComponent as TowerIcon } from "./tower.svg";
 import type { AnchoressContent } from "./types";
-import { cleanBlockToSingleString } from "../shared/utils";
 
-export function TowerSheet({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function TowerSheet() {
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			<Tooltip.Root>
-				<Tooltip.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Open Mourning Tower"
-						className="drawerButton hidden md:block"
-						onClick={() => setIsOpen(!isOpen)}
-					>
-						<TowerIcon className="w-full h-full" />
-					</button>
-				</Tooltip.Trigger>
-				<Tooltip.Portal>
-					<Tooltip.Content className="z-30 pl-1" side="right">
-						<StyledTooltip>Mourning Tower</StyledTooltip>
-					</Tooltip.Content>
-				</Tooltip.Portal>
-			</Tooltip.Root>
-			<AnimatePresence>
-				{isOpen && (
-					<BorderedTray>
-						<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-						<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
-							The Mourning Tower
-						</h1>
-						<div className="flex flex-col gap-2 justify-start items-center h-full overflow-y-auto">
-							<Supplicants />
-							<Divider />
-							<Alcove />
-							<Divider />
-							<Anchoresses />
-						</div>
-					</BorderedTray>
-				)}
-			</AnimatePresence>
-		</div>
+		<DecorativeBorder>
+			<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
+				The Mourning Tower
+			</h1>
+			<div className="flex flex-col gap-2 justify-start items-center h-full overflow-y-auto">
+				<Supplicants />
+				<Divider />
+				<Alcove />
+				<Divider />
+				<Anchoresses />
+			</div>
+		</DecorativeBorder>
 	);
 }
 
@@ -94,7 +60,7 @@ function Supplicants() {
 							{role === PlayerRole.KEEPER && (
 								<button
 									type="button"
-									className="bg-theme-bg-primary text-xs text-theme-text-primary p-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+									className="bg-theme-bg-primary text-xs text-theme-text-primary p-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 									onClick={() => removeSupplicant(key)}
 								>
 									Remove
@@ -114,7 +80,7 @@ function Supplicants() {
 					<Dialog.Trigger asChild>
 						<button
 							type="button"
-							className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1 rounded-lg text-sm text-theme-text-secondary hover:text-theme-text-primary"
+							className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1  text-sm text-theme-text-secondary hover:text-theme-text-primary"
 						>
 							Add Supplicant
 						</button>
@@ -172,7 +138,7 @@ function AddSupplicantForm({ onClose }: { onClose: () => void }) {
 				placeholder="Supplicant Name"
 				id={`supplicant-${id}`}
 				{...register("supplicant")}
-				className="border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
+				className="border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent"
 			/>
 			<label htmlFor={`description-${id}`}>
 				Impact of consulting this Supplicant
@@ -185,7 +151,7 @@ function AddSupplicantForm({ onClose }: { onClose: () => void }) {
 			/>
 			<button
 				type="submit"
-				className="bg-theme-bg-primary text-theme-text-primary px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accenthover:text-theme-text-accent"
+				className="bg-theme-bg-primary text-theme-text-primary px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accenthover:text-theme-text-accent"
 			>
 				Add Supplicant
 			</button>
@@ -262,7 +228,27 @@ function Anchoress({
 	const handleFireChange = (index: number) => {
 		const newFires = [...anchoressState.fires];
 		newFires[index] = newFires[index] === 1 ? 0 : 1;
+		let updatedPlayers = gameState.players;
+		if (newFires[index] === 1) {
+			const anchoressPrompt = anchoress.fires[index];
+			updatedPlayers = gameState.players.map((p) =>
+				p.character
+					? {
+							...p,
+							character: {
+								...p.character,
+								outstandingNarrations: [
+									...(p.character.outstandingNarrations ?? []),
+									anchoressPrompt,
+								],
+							},
+						}
+					: p,
+			);
+		}
+
 		updateGameState({
+			players: updatedPlayers,
 			tower: {
 				...gameState.tower,
 				anchoresses: {
@@ -300,7 +286,7 @@ function Anchoress({
 				<div className="flex flex-col gap-2 justify-center items-center">
 					<button
 						type="button"
-						className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+						className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 						onClick={() => changeAnchoressState("prayer")}
 					>
 						Pray with {anchoress.name}
@@ -323,7 +309,7 @@ function Anchoress({
 					<div className="flex flex-col gap-2 justify-center items-center">
 						<button
 							type="button"
-							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 							onClick={() => changeAnchoressState("quest")}
 						>
 							Conclude Prayer
@@ -354,7 +340,7 @@ function Anchoress({
 					<div className="flex flex-col gap-2 justify-center items-center">
 						<button
 							type="button"
-							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+							className="w-1/3 bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 							onClick={() => changeAnchoressState("fires")}
 						>
 							Conclude Quest

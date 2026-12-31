@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import { useGame } from "../../../context/GameContext";
 import { anchoresses } from "../../mourningTower/content";
 import type { Anchoress } from "../../mourningTower/types";
@@ -24,45 +23,6 @@ export function Fires({ character }: { character: Character }) {
 			player.character?.fireToCome["The Kindling Gate"] === true,
 	);
 
-	const onToggleOldFire = useCallback(
-		(checked: boolean, index: number) => {
-			const newOldFire = { ...character.oldFire, [String(index)]: checked };
-			updateGameState({
-				players: gameState.players.map((player) =>
-					player.id === character.playerId && player.character
-						? {
-								...player,
-								character: {
-									...player.character,
-									oldFire: newOldFire,
-								},
-							}
-						: player,
-				),
-			});
-		},
-		[updateGameState, gameState.players, character],
-	);
-
-	const onToggleFireToCome = useCallback(
-		(checked: boolean, key: fireToComeKey) => {
-			updateGameState({
-				players: gameState.players.map((player) =>
-					player.id === character.playerId
-						? {
-								...player,
-								character: {
-									...character,
-									fireToCome: { ...character.fireToCome, [key]: checked },
-								},
-							}
-						: player,
-				),
-			});
-		},
-		[updateGameState, gameState.players, character],
-	);
-
 	const { fireToCome, oldFire } =
 		character.playbook === playbookKeys.custom
 			? {
@@ -78,6 +38,64 @@ export function Fires({ character }: { character: Character }) {
 		calcAnchoressFires(gameState.tower.anchoresses) && editable;
 
 	const shrineFires = character.shrineFires;
+
+	const onToggleOldFire = (checked: boolean, index: number) => {
+		const newOldFire = { ...character.oldFire, [String(index)]: checked };
+		const fireText = oldFire[index];
+		const outstandingNarrations = checked
+			? [
+					...(character.outstandingNarrations
+						? character.outstandingNarrations
+						: []),
+					fireText,
+				]
+			: (character.outstandingNarrations ?? []).filter(
+					(item) => item !== fireText,
+				);
+		updateGameState({
+			players: gameState.players.map((player) =>
+				player.id === character.playerId && player.character
+					? {
+							...player,
+							character: {
+								...player.character,
+								outstandingNarrations,
+								oldFire: newOldFire,
+							},
+						}
+					: player,
+			),
+		});
+	};
+
+	const onToggleFireToCome = (checked: boolean, key: fireToComeKey) => {
+		let outstandingNarrations = character.outstandingNarrations ?? [];
+		if (fireToComeHasNarration(character.playbook, key)) {
+			const prompt = fireToCome[key];
+			if (checked) {
+				outstandingNarrations?.push(prompt);
+			} else {
+				outstandingNarrations = outstandingNarrations?.filter(
+					(nar) => nar !== prompt,
+				);
+			}
+		}
+		updateGameState({
+			players: gameState.players.map((player) =>
+				player.id === character.playerId
+					? {
+							...player,
+							character: {
+								...character,
+								fireToCome: { ...character.fireToCome, [key]: checked },
+								outstandingNarrations,
+							},
+						}
+					: player,
+			),
+		});
+	};
+
 	const onToggleShrineFire = (text: string, checked: boolean) => {
 		updateGameState({
 			players: gameState.players.map((player) =>
@@ -86,6 +104,12 @@ export function Fires({ character }: { character: Character }) {
 							...player,
 							character: {
 								...character,
+								outstandingNarrations: [
+									...(character.outstandingNarrations
+										? character.outstandingNarrations
+										: []),
+									text,
+								],
 								shrineFires: [
 									...(character.shrineFires ?? []).map((fire) =>
 										fire.text === text ? { ...fire, marked: checked } : fire,
@@ -121,7 +145,10 @@ export function Fires({ character }: { character: Character }) {
 									disabled={!editable}
 									onChange={(e) => onToggleOldFire(e.target.checked, i)}
 								/>
-								<label className={`text-xs ${editable ? "cursor-pointer" : ""}`} htmlFor={`old-fire-${i}`}>
+								<label
+									className={`text-xs ${editable ? "cursor-pointer" : ""}`}
+									htmlFor={`old-fire-${i}`}
+								>
 									{editable && (
 										<span
 											className={`${markedOldFire[i] ? "text-theme-text-muted line-through" : ""}`}
@@ -163,7 +190,10 @@ export function Fires({ character }: { character: Character }) {
 									onToggleFireToCome(e.target.checked, key as fireToComeKey)
 								}
 							/>
-							<label className={`text-xs ${editable ? "cursor-pointer" : ""}`} htmlFor={`fire-fire-${fire}`}>
+							<label
+								className={`text-xs ${editable ? "cursor-pointer" : ""}`}
+								htmlFor={`fire-fire-${fire}`}
+							>
 								<strong
 									className={`${marked || disabled ? "text-theme-text-muted line-through" : ""}`}
 								>
@@ -307,4 +337,34 @@ const calcAnchoressFires = (anchoresses: Record<string, Anchoress>) => {
 	}
 	if (Object.keys(availableFires).length === 0) return null;
 	return availableFires;
+};
+
+const fireToComeHasNarration = (
+	playbook: playbookKey,
+	fireKey: fireToComeKey,
+) => {
+	const playbooksWithNarrations = [
+		"crowns-pearl",
+		"hallowed-heart",
+		"howling-troubadour",
+		"nameless",
+	];
+	if (!playbooksWithNarrations.includes(playbook)) return false;
+	if (playbook === "crowns-pearl") {
+		if (fireKey === "The Tinder Arch") return true;
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "hallowed-heart") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "howling-troubadour") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
+	if (playbook === "nameless") {
+		if (fireKey === "The Hearth's Fuel") return true;
+		return false;
+	}
 };

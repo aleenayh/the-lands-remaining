@@ -207,7 +207,7 @@ export function LandingPage({
 				</h1>
 
 				{error && (
-					<div className="bg-red-900/30 border border-red-700 text-red-200 px-4 py-3 rounded-lg text-center">
+					<div className="bg-red-900/30 border border-red-700 text-red-200 px-4 py-3  text-center">
 						{error}
 					</div>
 				)}
@@ -297,7 +297,7 @@ function NameStep({
 				value={playerName}
 				onChange={(e) => setPlayerName(e.target.value)}
 				onKeyDown={(e) => e.key === "Enter" && onSubmit()}
-				className="px-4 py-3 rounded-lg bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent"
+				className="px-4 py-3  bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent"
 			/>
 			<GlassyButton onClick={onSubmit} disabled={!playerName.trim()}>
 				Continue
@@ -375,7 +375,7 @@ function JoinFromQueryParams({
 			<button
 				type="button"
 				onClick={onJoinGame}
-				className="px-4 py-3 rounded-lg bg-theme-bg-accent text-theme-text-accent hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+				className="px-4 py-3  bg-theme-bg-accent text-theme-text-accent hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
 			>
 				Join Game
 			</button>
@@ -414,7 +414,7 @@ function JoinHashStep({
 				value={gameHashInput}
 				onChange={(e) => setGameHashInput(e.target.value)}
 				onKeyDown={(e) => e.key === "Enter" && onSubmit()}
-				className="px-4 py-3 rounded-lg bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent font-mono text-center"
+				className="px-4 py-3  bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent font-mono text-center"
 			/>
 			<GlassyButton
 				onClick={onSubmit}
@@ -487,13 +487,13 @@ function UploadGameFileStep({
 				type="file"
 				accept=".json"
 				onChange={handleFileUpload}
-				className="px-4 py-3 rounded-lg bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent font-mono text-center"
+				className="px-4 py-3  bg-theme-bg-secondary border border-theme-border text-theme-text-primary placeholder:text-theme-text-muted focus:outline-none focus:border-theme-border-accent font-mono text-center"
 			/>
 			<button
 				type="button"
 				disabled={!gameState || isLoading || isParsing}
 				onClick={() => gameState && onSubmit(gameState)}
-				className="px-4 py-3 rounded-lg bg-theme-bg-accent text-theme-text-accent hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+				className="px-4 py-3  bg-theme-bg-accent text-theme-text-accent hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
 			>
 				{isParsing ? "Reading file..." : "Create Game"}
 			</button>
@@ -536,7 +536,7 @@ function ConfirmNameStep({
 				</p>
 			</div>
 
-			<div className="border border-theme-border rounded-lg p-3 bg-theme-bg-secondary">
+			<div className="border border-theme-border  p-3 bg-theme-bg-secondary">
 				<p className="text-xs text-theme-text-muted mb-2 uppercase tracking-wide">
 					Current Players
 				</p>
@@ -546,7 +546,7 @@ function ConfirmNameStep({
 							key={player.id}
 							type="button"
 							onClick={() => onJoinAsExisting(player)}
-							className="px-3 py-2 rounded-lg bg-theme-bg-secondary border border-theme-border hover:border-theme-border-accent text-theme-text-primary text-sm transition-colors"
+							className="px-3 py-2  bg-theme-bg-secondary border border-theme-border hover:border-theme-border-accent text-theme-text-primary text-sm transition-colors"
 						>
 							Join as <span className="font-bold">{player.name}</span>
 						</button>
@@ -557,7 +557,7 @@ function ConfirmNameStep({
 			<button
 				type="button"
 				onClick={onJoinAsNew}
-				className="px-4 py-3 rounded-lg bg-theme-bg-accent text-theme-text-accent hover:opacity-90 transition-opacity"
+				className="px-4 py-3  bg-theme-bg-accent text-theme-text-accent hover:opacity-90 transition-opacity"
 			>
 				Join as new player "{playerName}"
 			</button>

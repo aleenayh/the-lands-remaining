@@ -95,7 +95,13 @@ export function CoreMoveCrownsPearl({ character }: { character: Character }) {
 			)}
 
 			<p>
-			When someone tries to connect with you in an intimate way, you may withdraw or turn inwards and mark a box instead. Narrate a painful or nostalgic sensory memory from your time as a married royal, no longer than a few seconds. Examples might be the narrowing of eyes, the sour smell of cooked fish, the feel of silk bedsheets, or something else. When all boxes are full, cross out this move and clear Mute, and add The Song of Storm and Silver to your Relics.
+				When someone tries to connect with you in an intimate way, you may
+				withdraw or turn inwards and mark a box instead. Narrate a painful or
+				nostalgic sensory memory from your time as a married royal, no longer
+				than a few seconds. Examples might be the narrowing of eyes, the sour
+				smell of cooked fish, the feel of silk bedsheets, or something else.
+				When all boxes are full, cross out this move and clear Mute, and add The
+				Song of Storm and Silver to your Relics.
 			</p>
 
 			<div className="w-full flex justify-center items-center gap-2">
@@ -113,7 +119,7 @@ export function CoreMoveCrownsPearl({ character }: { character: Character }) {
 				<button
 					type="button"
 					onClick={claimSongOfStormAndSilver}
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100"
 				>
 					Claim the Song of Storm and Silver
 				</button>
@@ -181,11 +187,11 @@ function ChooseWhatStole({ character }: { character: Character }) {
 				id={id}
 				type="text"
 				onChange={onChange}
-				className="w-full border px-2 py-1 rounded-lg bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
+				className="w-full border px-2 py-1  bg-theme-bg-secondary text-theme-text-primary hover:bg-theme-bg-accent hover:text-theme-text-accent grow"
 			/>
 			<button
 				type="submit"
-				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100"
+				className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100"
 			>
 				Confirm
 			</button>

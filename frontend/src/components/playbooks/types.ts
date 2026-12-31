@@ -297,11 +297,6 @@ export const characterSchema = z.object({
 		}),
 	),
 	relics: z.array(relicSchema).catch(catchWithWarning("character.relics", [])),
-	/** TODO remove relicAspects after migration **/
-	relicAspects: z
-		.array(z.number())
-		.optional()
-		.catch(catchWithWarning("character.relicAspects", [])),
 	experience: z.number().catch(catchWithWarning("character.experience", 0)),
 	questions: z.record(z.string(), z.boolean()).catch(
 		catchWithWarning("character.questions", {
@@ -317,6 +312,7 @@ export const characterSchema = z.object({
 		.optional()
 		.catch([]),
 	customTextFields: customTextFieldsSchema.optional().catch({}),
+	outstandingNarrations: z.array(z.string()).optional(),
 });
 
 export type Character = z.infer<typeof characterSchema>;

@@ -108,7 +108,7 @@ export function MysteryContent({ mystery }: { mystery: Mystery }) {
 							<button
 								type="button"
 								onClick={onRemove}
-								className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1 rounded-lg text-sm text-theme-text-secondary hover:text-theme-text-primary"
+								className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1  text-sm text-theme-text-secondary hover:text-theme-text-primary"
 							>
 								Remove this mystery
 							</button>
@@ -189,7 +189,7 @@ export function MysteryContent({ mystery }: { mystery: Mystery }) {
 										<Tooltip.Trigger>
 											<button
 												type="button"
-												className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1 rounded-lg text-sm text-theme-text-secondary hover:text-theme-text-primary"
+												className="border border-theme-border bg-theme-bg-primary hover:bg-theme-bg-accent px-2 py-1  text-sm text-theme-text-secondary hover:text-theme-text-primary"
 												onClick={() => openConfirmationModal(question.text)}
 											>
 												Resolve Question
@@ -255,7 +255,7 @@ export function MysteryContent({ mystery }: { mystery: Mystery }) {
 						<div className="flex justify-center items-center">
 							<button
 								type="button"
-								className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent rounded-lg p-1"
+								className="text-theme-text-primary bg-theme-bg-primary hover:bg-theme-bg-accent border border-theme-border-accent  p-1"
 								onClick={() => resolveQuestion(questionToResolve)}
 							>
 								Confirm
@@ -285,7 +285,7 @@ export function CountdownItem({
 			style={{ transform: `translateY(${yOffset}px) rotate(${rotation}deg)` }}
 		>
 			<div
-				className={`w-10 h-10 bg-theme-bg-secondary rounded-full ${filled ? `text-theme-text-accent` : `text-theme-bg-accent`}`}
+				className={`w-10 h-10 ${filled ? `text-theme-text-accent` : `text-theme-bg-accent`}`}
 			>
 				{icon}
 			</div>

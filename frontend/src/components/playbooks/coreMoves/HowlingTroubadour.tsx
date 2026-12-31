@@ -211,7 +211,7 @@ function RhagarModal({
 		<Dialog.Root>
 			<Dialog.Trigger
 				disabled={disabled}
-				className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary rounded-lg p-2`}
+				className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary  p-2`}
 			>
 				Become Ferocious
 			</Dialog.Trigger>
@@ -240,7 +240,10 @@ function RhagarModal({
 								id="decrease-composure-checkbox"
 								{...register("decrease-composure-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="decrease-composure-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="decrease-composure-checkbox"
+							>
 								Decrease Composure by 1 (to {character.abilities.composure - 1})
 								{character.abilities.vitality >= 4
 									? ". Your Vitality cannot be increased any further"
@@ -254,7 +257,10 @@ function RhagarModal({
 								id="decrease-reason-checkbox"
 								{...register("decrease-reason-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="decrease-reason-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="decrease-reason-checkbox"
+							>
 								Decrease Reason by 1 (to {character.abilities.reason - 1})
 								{character.abilities.presence >= 4
 									? ". Your Presence cannot be increased any further"
@@ -269,7 +275,10 @@ function RhagarModal({
 								disabled={!character.fireToCome["The Tinder Arch"]}
 								{...register("unmark-tinder-arch-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="unmark-tinder-arch-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="unmark-tinder-arch-checkbox"
+							>
 								{character.fireToCome["The Tinder Arch"]
 									? "Unmark The Tinder Arch"
 									: "Unmark The Tinder Arch (no effect; not yet marked)"}
@@ -281,7 +290,10 @@ function RhagarModal({
 								id="unmark-aspects-weapon-checkbox"
 								{...register("unmark-aspects-weapon-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="unmark-aspects-weapon-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="unmark-aspects-weapon-checkbox"
+							>
 								Unmark all Aspects on a Relic or piece of Equipment that is a
 								weapon. (Manually after submitting).
 							</label>
@@ -289,7 +301,7 @@ function RhagarModal({
 						<div className="flex justify-center">
 							<button
 								type="submit"
-								className="mx-auto bg-theme-bg-accent text-theme-text-primary rounded-lg p-2 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+								className="mx-auto bg-theme-bg-accent text-theme-text-primary  p-2 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 							>
 								Confirm
 							</button>
@@ -376,7 +388,7 @@ function ElcyeneModal({
 		<Dialog.Root>
 			<Dialog.Trigger
 				disabled={disabled}
-				className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary rounded-lg p-2`}
+				className={`bg-theme-bg-secondary text-md hover:bg-theme-bg-accent hover:text-theme-text-accent text-theme-text-primary  p-2`}
 			>
 				Become Restrained
 			</Dialog.Trigger>
@@ -405,7 +417,10 @@ function ElcyeneModal({
 								id="decrease-vitality-checkbox"
 								{...register("decrease-vitality-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="decrease-vitality-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="decrease-vitality-checkbox"
+							>
 								Decrease Vitality by 1 (to {character.abilities.vitality - 1})
 								{character.abilities.composure >= 4
 									? ". Your Composure cannot be increased any further"
@@ -419,7 +434,10 @@ function ElcyeneModal({
 								id="decrease-presence-checkbox"
 								{...register("decrease-presence-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="decrease-presence-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="decrease-presence-checkbox"
+							>
 								Decrease Presence by 1 (to {character.abilities.presence - 1})
 								{character.abilities.reason >= 4
 									? ". Your Reason cannot be increased any further"
@@ -433,7 +451,10 @@ function ElcyeneModal({
 								id="unmark-old-fire-checkbox"
 								{...register("unmark-old-fire-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="unmark-old-fire-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="unmark-old-fire-checkbox"
+							>
 								Unmark any marked box on The Old Fire; narrate the story
 								differently when you mark it again. (Manually after submitting).
 							</label>
@@ -444,7 +465,10 @@ function ElcyeneModal({
 								id="unmark-aspects-checkbox"
 								{...register("unmark-aspects-checkbox")}
 							/>
-							<label className="cursor-pointer" htmlFor="unmark-aspects-checkbox">
+							<label
+								className="cursor-pointer"
+								htmlFor="unmark-aspects-checkbox"
+							>
 								Unmark all Aspects on a Relic or piece of Equipment that is a
 								not weapon. (Manually after submitting).
 							</label>
@@ -452,7 +476,7 @@ function ElcyeneModal({
 						<div className="flex justify-center">
 							<button
 								type="submit"
-								className="mx-auto bg-theme-bg-accent text-theme-text-primary rounded-lg p-2 hover:bg-theme-bg-accent hover:text-theme-text-accent"
+								className="mx-auto bg-theme-bg-accent text-theme-text-primary  p-2 hover:bg-theme-bg-accent hover:text-theme-text-accent"
 							>
 								Confirm
 							</button>

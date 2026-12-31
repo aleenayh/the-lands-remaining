@@ -4,7 +4,13 @@ import { Section } from "../../shared/Section";
 import { customFieldOrFallback, playbookBases } from "../content";
 import { type Character, playbookKeys } from "../types";
 
-export function Cinders({ character }: { character: Character }) {
+export function Cinders({
+	character,
+	markedOnly,
+}: {
+	character: Character;
+	markedOnly?: boolean;
+}) {
 	const {
 		updateGameState,
 		gameState,
@@ -42,9 +48,12 @@ export function Cinders({ character }: { character: Character }) {
 
 	return (
 		<div className="w-full flex flex-col gap-2">
-			<h3 className="text-xl font-bold text-theme-text-accent">Cinders</h3>
+			{!markedOnly && (
+				<h3 className="text-xl font-bold text-theme-text-accent">Cinders</h3>
+			)}
 			{Object.entries(cinders).map(([key, value]) => {
 				const marked = markedCinders[parseInt(key, 10)] === true;
+				if (markedOnly && !marked) return null;
 				const crossedOut = shouldCrossOutCinder(
 					kindlingGateMarked,
 					parseInt(key, 10),
@@ -56,13 +65,15 @@ export function Cinders({ character }: { character: Character }) {
 						key={`cinder-${key}`}
 						className="flex items-start gap-2 text-left"
 					>
-						<input
-							id={value}
-							type="checkbox"
-							checked={marked}
-							disabled={!editable}
-							onChange={(e) => onToggle(e.target.checked, parseInt(key, 10))}
-						/>
+						{!markedOnly && (
+							<input
+								id={value}
+								type="checkbox"
+								checked={marked}
+								disabled={!editable}
+								onChange={(e) => onToggle(e.target.checked, parseInt(key, 10))}
+							/>
+						)}
 						<label
 							className={`text-sm ${editable ? "cursor-pointer" : ""}`}
 							htmlFor={value}

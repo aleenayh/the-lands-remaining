@@ -33,7 +33,7 @@ export function Section({
 	);
 }
 
-export function ControlledSection({
+function ControlledSection({
 	title,
 	collapsible = false,
 	minify = false,

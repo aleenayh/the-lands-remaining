@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useGame } from "../../context/GameContext";
 import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { DiceIndicator } from "../shared/Dice";
 import { Section } from "../shared/Section";
@@ -39,16 +40,22 @@ const tabsConfig = (character: Character) => [
 		component: <AdvancementTab character={character} />,
 	},
 ];
-export function PlaybookExpanded({ character }: { character: Character }) {
+export function PlaybookExpanded({ id }: { id: string }) {
+	const { gameState } = useGame();
+	const character = gameState.players.find(
+		(p) => p.id === id && p.character,
+	)?.character;
 	const tabs = useMemo(() => {
+		if (!character) return [];
 		return tabsConfig(character);
 	}, [character]);
-	const [activeTab, setActiveTab] = useState<keyof typeof tabs>(
-		tabs[1].label as keyof typeof tabs,
+	const [activeTab, setActiveTab] = useState<keyof typeof tabs | null>(
+		!character ? null : (tabs[1].label as keyof typeof tabs),
 	);
+	if (!character) return null;
 
 	return (
-		<DecorativeBorder className="bg-theme-bg-primary flex flex-col gap-2 ">
+		<DecorativeBorder>
 			<div className="w-full grid grid-cols-[.25fr_auto_.25fr] border-b border-theme-border">
 				<DiceIndicator playerId={character.playerId} />
 				<h1 className="text-2xl font-bold text-center text-theme-text-accent shrink-0 whitespace-normal text-balance">
@@ -70,8 +77,8 @@ export function PlaybookExpanded({ character }: { character: Character }) {
 							type="button"
 							className={
 								activeTab === tab.label
-									? "bg-theme-bg-accent text-theme-text-accent border-theme-border-accent border-2 rounded-lg p-1"
-									: "bg-theme-bg-secondary text-theme-text-secondary border-theme-bg-primary border-2 rounded-lg p-1"
+									? "bg-theme-bg-accent text-theme-text-accent border-theme-border-accent border-2  p-1"
+									: "bg-theme-bg-secondary text-theme-text-secondary border-theme-bg-primary border-2  p-1"
 							}
 							onClick={() => setActiveTab(tab.label as keyof typeof tabs)}
 							key={tab.label}

@@ -1,5 +1,4 @@
-import { AnimatePresence } from "framer-motion";
-import { Dialog, Tooltip } from "radix-ui";
+import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-hot-toast";
@@ -7,21 +6,12 @@ import { useGame } from "../../context/GameContext";
 import { PlayerRole } from "../../context/types";
 import type { Dominion } from "../mystery/types";
 import { parseStaticText } from "../playbooks/utils";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { GlassyButton } from "../shared/GlassyButton";
 import { Section } from "../shared/Section";
-import { StyledTooltip } from "../shared/Tooltip";
 import { DominionMysteries } from "./content";
-import { ReactComponent as CrownIcon } from "./crown.svg";
 
-export function DominionSheet({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function DominionSheet() {
 	const {
 		gameState,
 		user: { role },
@@ -29,37 +19,9 @@ export function DominionSheet({
 	const dominionMystery = gameState.dominion;
 	if (!dominionMystery && role !== PlayerRole.KEEPER) return null;
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			{(dominionMystery || role === PlayerRole.KEEPER) && (
-				<Tooltip.Root>
-					<Tooltip.Trigger asChild>
-						<button
-							type="button"
-							aria-label="Open Lord Question & Clues"
-							className="drawerButton hidden md:block"
-							onClick={() => setIsOpen(!isOpen)}
-						>
-							<CrownIcon className="w-full h-full" />
-						</button>
-					</Tooltip.Trigger>
-					<Tooltip.Portal>
-						<Tooltip.Content className="z-30 pl-1" side="right">
-							<StyledTooltip>Lord Question & Clues</StyledTooltip>
-						</Tooltip.Content>
-					</Tooltip.Portal>
-				</Tooltip.Root>
-			)}
-			<AnimatePresence>
-				{isOpen && (
-					<div>
-						<BorderedTray>
-							<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-							<InteriorDominion />
-						</BorderedTray>
-					</div>
-				)}
-			</AnimatePresence>
-		</div>
+		<DecorativeBorder>
+			<InteriorDominion />
+		</DecorativeBorder>
 	);
 }
 
@@ -77,8 +39,7 @@ export function InteriorDominion() {
 		: { title: "Dominion", intro: [], layers: [] };
 	return (
 		<div className="flex flex-col justify-start items-start h-full w-full">
-			{" "}
-			<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
+			<h1 className="w-full text-2xl font-bold text-center text-theme-text-accent mb-10">
 				{title}
 			</h1>
 			<div className="h-full overflow-y-auto">
@@ -107,7 +68,7 @@ export function InteriorDominion() {
 					</div>
 					<ClueSection />
 					{role === PlayerRole.KEEPER && (
-						<div className="flex flex-col gap-2 mt-8 border border-theme-border-accent rounded-lg p-4 overflow-y-auto">
+						<div className="flex flex-col gap-2 mt-8 border border-theme-border-accent p-4 overflow-y-auto">
 							<h2 className="text-xl font-bold text-theme-text-accent">
 								Keeper Materials
 							</h2>
@@ -131,7 +92,7 @@ export function InteriorDominion() {
 								))}
 							</Section>
 							<Dialog.Root open={modalOpen} onOpenChange={setModalOpen}>
-								<Dialog.Trigger className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100">
+								<Dialog.Trigger className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100">
 									Change Dominion
 								</Dialog.Trigger>
 								<Dialog.Portal>
@@ -221,13 +182,13 @@ function DominionMysteryForm({
 			<div className="w-full flex gap-2 items-center justify-center">
 				<button
 					type="submit"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 				>
 					Confirm
 				</button>
 				<button
 					type="button"
-					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="bg-theme-bg-accent text-theme-text-accent px-4 py-2  opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					onClick={() => {
 						updateGameState({ dominion: null });
 					}}

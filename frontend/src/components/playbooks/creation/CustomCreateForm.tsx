@@ -5,13 +5,13 @@ import { useForm } from "react-hook-form";
 import { useGame } from "../../../context/GameContext";
 import { usePreferences } from "../../../context/PreferencesContext";
 import { PlayerRole } from "../../../context/types";
-import { AbilityBoxes } from "../sharedComponents/AbilityBoxes";
-import type { Character } from "../types";
-import { constructAspectArray } from "./CharacterCreateForm";
 import {
 	cleanBlockToSingleString,
 	cleanBlockToStringArrays,
 } from "../../shared/utils";
+import { AbilityBoxes } from "../sharedComponents/AbilityBoxes";
+import type { Character } from "../types";
+import { constructAspectArray } from "./CharacterCreateForm";
 
 type CharacterCreateFormInputs = {
 	name: string;
@@ -651,7 +651,7 @@ export function CustomCreateForm() {
 									})
 									.join("\n\n")}
 							</p>
-							<div className="h-[0.25rem] bg-theme-bg-accent w-full" />
+							<div className="h-1 bg-theme-bg-accent w-full" />
 							<h3 className="font-bold text-center text-theme-text-accent text-lg">
 								Relics
 							</h3>
@@ -663,7 +663,7 @@ export function CustomCreateForm() {
 									)
 									.join(", ")}
 							</p>
-							<div className="h-[0.25rem] bg-theme-bg-accent w-full" />
+							<div className="h-1 bg-theme-bg-accent w-full" />
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-left">
 								<div className="flex flex-col gap-2">
 									<h2>Questions:</h2>{" "}
@@ -678,7 +678,7 @@ export function CustomCreateForm() {
 									})}
 								</div>
 							</div>
-							<div className="h-[0.25rem] bg-theme-bg-accent w-full" />
+							<div className="h-1 bg-theme-bg-accent w-full" />
 							<div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-left ">
 								<div>
 									<h2>Old Fire:</h2>{" "}

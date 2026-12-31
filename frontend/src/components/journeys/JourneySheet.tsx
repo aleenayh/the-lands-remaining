@@ -1,24 +1,13 @@
-import { AnimatePresence } from "framer-motion";
-import { Tooltip } from "radix-ui";
 import { useForm } from "react-hook-form";
 import { useGame } from "../../context/GameContext";
-import { CloseTrayButton } from "../shared/CloseTrayButton";
-import { BorderedTray } from "../shared/DecorativeBorder";
+import { DecorativeBorder } from "../shared/DecorativeBorder";
 import { Divider } from "../shared/Divider";
 import { EditableLine } from "../shared/EditableLine";
 import { Section } from "../shared/Section";
-import { StyledTooltip } from "../shared/Tooltip";
 import { ReactComponent as CampfireIcon } from "./campfire.svg";
-import { ReactComponent as FootprintsIcon } from "./footprints.svg";
 import type { Journey } from "./types";
 
-export function JourneySheet({
-	isOpen,
-	setIsOpen,
-}: {
-	isOpen: boolean;
-	setIsOpen: (open: boolean) => void;
-}) {
+export function JourneySheet() {
 	const { gameState, updateGameState } = useGame();
 	const journeys = gameState.journeys;
 	const { register, handleSubmit, reset } = useForm<{ journeyName: string }>();
@@ -34,67 +23,41 @@ export function JourneySheet({
 	};
 
 	return (
-		<div className="flex flex-col justify-start items-start h-full w-full pointer-events-none">
-			<Tooltip.Root>
-				<Tooltip.Trigger asChild>
-					<button
-						type="button"
-						aria-label="Open Journeys"
-						className="drawerButton hidden md:block"
-						onClick={() => setIsOpen(!isOpen)}
+		<DecorativeBorder>
+			<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
+				Journeys
+			</h1>
+			<div className="flex flex-col gap-10 h-full w-full items-stretch justify-start">
+				{journeys.map((journey) => (
+					<Section
+						key={journey.name}
+						title={journey.name}
+						leftAlign
+						minify
+						collapsible
 					>
-						<FootprintsIcon className="w-full h-full" />
+						<JourneyForm journey={journey} />
+					</Section>
+				))}
+				<form
+					onSubmit={handleSubmit(addJourney)}
+					className="flex gap-2 w-full justify-self-end"
+				>
+					<input
+						type="text"
+						placeholder="Add new journey..."
+						className="grow"
+						{...register("journeyName")}
+					/>
+					<button
+						type="submit"
+						className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					>
+						Add
 					</button>
-				</Tooltip.Trigger>
-				<Tooltip.Portal>
-					<Tooltip.Content className="z-30 pl-1" side="right">
-						<StyledTooltip>Journeys</StyledTooltip>
-					</Tooltip.Content>
-				</Tooltip.Portal>
-			</Tooltip.Root>
-			<AnimatePresence>
-				{isOpen && (
-					<div>
-						<BorderedTray>
-							<CloseTrayButton close={() => setIsOpen(!isOpen)} />
-							<h1 className="text-2xl font-bold text-theme-text-accent mb-10">
-								Journeys
-							</h1>
-							<div className="flex flex-col gap-10 h-full w-full items-stretch justify-start">
-								{journeys.map((journey) => (
-									<Section
-										key={journey.name}
-										title={journey.name}
-										leftAlign
-										minify
-										collapsible
-									>
-										<JourneyForm journey={journey} />
-									</Section>
-								))}
-								<form
-									onSubmit={handleSubmit(addJourney)}
-									className="flex gap-2 w-full justify-self-end"
-								>
-									<input
-										type="text"
-										placeholder="Add new journey..."
-										className="grow"
-										{...register("journeyName")}
-									/>
-									<button
-										type="submit"
-										className="bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
-									>
-										Add
-									</button>
-								</form>
-							</div>
-						</BorderedTray>
-					</div>
-				)}
-			</AnimatePresence>
-		</div>
+				</form>
+			</div>
+		</DecorativeBorder>
 	);
 }
 
@@ -132,7 +95,7 @@ function JourneyForm({ journey }: { journey: Journey }) {
 					<button
 						type="button"
 						key={`${journey.name}-check-${index}`}
-						className={`w-8 h-8 ${journey.checks[index] === 1 ? "text-theme-text-accent" : "text-theme-text-muted"}`}
+						className={`w-8 h-8 ${journey.checks[index] === 1 ? "text-theme-text-accent" : "text-theme-text-muted/50"}`}
 						onClick={() => {
 							toggleCheck(index);
 						}}
@@ -153,7 +116,7 @@ function JourneyForm({ journey }: { journey: Journey }) {
 				/>
 				<button
 					type="button"
-					className="w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2 rounded-lg opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
+					className="w-full md:w-1/3 mx-auto bg-theme-bg-accent text-theme-text-accent px-4 py-2 opacity-80 hover:opacity-100 hover:bg-theme-bg-accent-hover hover:text-theme-text-accent-hover"
 					onClick={removeJourney}
 				>
 					Remove {journey.name}

@@ -11,7 +11,7 @@ export function DecorativeBorder({
 }) {
 	return (
 		<div
-			className={`h-full w-full relative z-0 border-theme-border-accent border-2 p-4 ${className}`}
+			className={`flex-1 h-auto md:min-h-[95%] w-full relative z-0 border-theme-border-accent border-2 p-4 pb-10 md:pb-8 bg-theme-bg-primary/80 flex flex-col gap-2 overflow-y-auto ${className}`}
 		>
 			{children}
 			<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">
@@ -56,13 +56,21 @@ export function BorderedTray({
 				duration: prefersReducedMotion ? 0 : mobileScreenSize ? 0.35 : 0.7,
 				ease: "linear",
 			}}
-			className={`absolute top-0 left-0 w-full md:w-1/2 h-screen flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-auto border-l-0 p-4 pb-12 ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
+			className={`w-full h-full flex flex-col justify-start items-center bg-theme-bg-secondary z-10 pointer-events-auto border-theme-border-accent border-2 overflow-y-scroll p-1 relative ${prefersReducedMotion ? "transition-all ease-linear" : ""} ${className}`}
 		>
 			{children}
-			<div className="absolute inset-0 h-full w-full pointer-events-none z-5">
-				<BorderIcon className="text-theme-border-accent absolute bottom-0 right-0 w-12 h-12 transform -rotate-90" />
-				<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
-			</div>
 		</motion.div>
+	);
+}
+
+export function Decorated({ children }: { children: React.ReactNode }) {
+	return (
+		<div className="relative p-8 border-2 border-theme-border-accent rounded-lg flex flex-col gap-2">
+			{children}
+			<div className="absolute inset-0 h-full w-full pointer-events-none z-[-1]">
+				<BorderIcon className="text-theme-border-accent absolute top-0 right-0 w-12 h-12 rotate-180" />
+				<BorderIcon className="text-theme-border-accent absolute bottom-0 left-0 w-12 h-12 transform " />
+			</div>
+		</div>
 	);
 }
