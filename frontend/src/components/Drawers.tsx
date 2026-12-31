@@ -19,6 +19,7 @@ import { SafetyPane } from "./safety/SafetySheet";
 import { ReactComponent as CogIcon } from "./settings/cog.svg";
 import { SettingsPane } from "./settings/SettingsPane";
 import { BorderedTray } from "./shared/DecorativeBorder";
+import { usePreferences } from "../context/PreferencesContext";
 
 type Tab = {
 	title: string;
@@ -107,7 +108,10 @@ function NavButton({
 	setActiveContent: (title: string) => void;
 }) {
 	const buttonRef = useRef(null);
-	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+	const { prefersSoundOff } = usePreferences();
+	useButtonSounds(buttonRef, "sd-metallic", {
+		volume: prefersSoundOff ? 0 : 0.25,
+	});
 	return (
 		<button
 			ref={buttonRef}

@@ -16,6 +16,7 @@ import { ReactComponent as HeartShieldIcon } from "./safety/heartshield.svg";
 import { SafetyPane } from "./safety/SafetySheet";
 import { ReactComponent as CogIcon } from "./settings/cog.svg";
 import { SettingsPane } from "./settings/SettingsPane";
+import { usePreferences } from "../context/PreferencesContext";
 
 type Tab = {
 	title: string;
@@ -109,7 +110,10 @@ function ControlPaneTab({
 	onClick?: React.MouseEventHandler<HTMLButtonElement>;
 }) {
 	const buttonRef = useRef(null);
-	useButtonSounds(buttonRef, "sd-metallic", { volume: 0.25 });
+	const { prefersSoundOff } = usePreferences();
+	useButtonSounds(buttonRef, "sd-metallic", {
+		volume: prefersSoundOff ? 0 : 0.25,
+	});
 
 	return (
 		<button

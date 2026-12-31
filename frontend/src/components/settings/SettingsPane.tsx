@@ -142,6 +142,8 @@ function PreferencesControls() {
 		saveImmediateDicePreference,
 		prefersReducedMotion,
 		saveMotionPreference,
+		prefersSoundOff,
+		saveSoundPreference,
 	} = usePreferences();
 
 	return (
@@ -198,6 +200,34 @@ function PreferencesControls() {
 								{prefersReducedMotion
 									? "Disables animations and transitions that use motion. This includes the spin on dice rolls."
 									: "Enables all animations and transitions."}
+							</StyledTooltip>
+						</Tooltip.Content>
+					</Tooltip.Root>
+				</div>
+			</div>
+			<div className="flex gap-2 justify-start items-center">
+				<Switch.Root
+					checked={!prefersSoundOff}
+					onCheckedChange={(checked) => saveSoundPreference(!checked)}
+					className="flex gap-2 items-center data-[state=checked]:bg-theme-bg-primary border border-theme-border-accent  h-4 w-9 rounded-full bg-theme-bg-secondary p-px transition shadow-inner shadow-black/20"
+				>
+					<Switch.Thumb className="data-[state=checked]:translate-x-4 block h-3 w-4 rounded-full bg-theme-accent-primary shadow-sm transition" />
+				</Switch.Root>
+				<div>
+					Button sounds:{" "}
+					<Tooltip.Root>
+						<Tooltip.Trigger asChild>
+							<span className="font-bold text-theme-text-accent">
+								{" "}
+								{prefersSoundOff ? "OFF" : "ON"}
+							</span>
+						</Tooltip.Trigger>
+						<Tooltip.Content className="z-30" side="right">
+							<StyledTooltip>
+								{" "}
+								{prefersSoundOff
+									? "Enables tactile sound effects on navigation tab buttons."
+									: "Disables tactile sound effects on navigation tab buttons."}
 							</StyledTooltip>
 						</Tooltip.Content>
 					</Tooltip.Root>

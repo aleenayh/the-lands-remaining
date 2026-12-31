@@ -10,8 +10,10 @@ import z from "zod";
 interface PreferencesContextValue {
 	prefersReducedMotion: boolean;
 	prefersImmediateDice: boolean;
+	prefersSoundOff: boolean;
 	saveMotionPreference: (prefersReducedMotion: boolean) => void;
 	saveImmediateDicePreference: (prefersImmediateDice: boolean) => void;
+	saveSoundPreference: (prefersSoundOff: boolean) => void;
 }
 
 // Create context
@@ -27,10 +29,12 @@ const savedPreferenceSchema = z
 	.object({
 		prefersReducedMotion: z.boolean(),
 		prefersImmediateDice: z.boolean(),
+		prefersSoundOff: z.boolean(),
 	})
 	.catch({
 		prefersReducedMotion: false,
 		prefersImmediateDice: false,
+		prefersSoundOff: false,
 	});
 
 export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
@@ -49,6 +53,9 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 	const [prefersImmediateDice, setPrefersImmediateDice] = useState(
 		savedPreferences.prefersImmediateDice,
 	);
+	const [prefersSoundOff, setPrefersSoundOff] = useState(
+		savedPreferences.prefersSoundOff,
+	);
 
 	const saveMotionPreference = (prefersReducedMotion: boolean) => {
 		setPrefersReducedMotion(prefersReducedMotion);
@@ -57,6 +64,7 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 			JSON.stringify({
 				prefersReducedMotion,
 				prefersImmediateDice,
+				prefersSoundOff,
 			}),
 		);
 	};
@@ -67,6 +75,19 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 			JSON.stringify({
 				prefersReducedMotion,
 				prefersImmediateDice,
+				prefersSoundOff,
+			}),
+		);
+	};
+
+	const saveSoundPreference = (prefersSoundOff: boolean) => {
+		setPrefersSoundOff(prefersSoundOff);
+		localStorage.setItem(
+			"tlr-user-preferences",
+			JSON.stringify({
+				prefersReducedMotion,
+				prefersImmediateDice,
+				prefersSoundOff,
 			}),
 		);
 	};
@@ -77,6 +98,8 @@ export const PreferencesProvider: React.FC<PreferencesProviderProps> = ({
 		prefersImmediateDice,
 		saveMotionPreference,
 		saveImmediateDicePreference,
+		prefersSoundOff,
+		saveSoundPreference,
 	};
 
 	return (
